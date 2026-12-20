@@ -1,5 +1,6 @@
 // const API_URL = "http://localhost:8000/ask";   // for local testing
-const API_URL = "https://legal-ccq-assistant.up.railway.app/ask";
+// const API_URL = "https://legal-ccq-assistant.up.railway.app/ask";
+const API_URL = "https://ccq-assistant-api.onrender.com/ask";
 const chatMessages = document.getElementById('chatMessages');
 const userInput = document.getElementById('userInput');
 const sendBtn = document.getElementById('sendBtn');
