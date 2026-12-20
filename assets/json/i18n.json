@@ -3,8 +3,11 @@
     "whoami": {
       "command": "whoami",
       "name": "Kevin Tchinda",
-      "title": "AI Developer / Software Engineer",
-      "tagline": "Building intelligent tools that make people work smarter, not harder."
+      "title": "AI Engineer",
+      "tagline": "Fine-tuning LLMs and building ML-driven solutions; plus the software and pipelines to test and ship them.",
+      "meta": "Ottawa, Canada; Bilingual (EN/FR)",
+      "quick_resume": "Resume",
+      "quick_email": "Copy email"
     },
     "projects": {
       "command": "projects --list",
@@ -13,12 +16,29 @@
         "demo": "Demo",
         "github": "GitHub"
       },
+      "status": {
+        "live": "Live",
+        "demo": "Demo",
+        "in_development": "In development"
+      },
+      "links": {
+        "github": "GitHub",
+        "demo": "Demo"
+      },
+      "details_show": "details",
+      "details_hide": "hide details",
+      "wakeup_note": "Hosted on Render free tier; allow ~60s to wake after inactivity.",
+      "show_dev": "show in development ({{count}})",
+      "hide_dev": "hide in development ({{count}})",
       "items_count": "{{count}} items"
     },
     "tech": {
       "command": "tech --stack",
       "categories": {
         "languages": "Languages",
+        "ai_llm": "AI & LLM",
+        "ml_data": "ML & Data",
+        "cloud_devops": "Cloud, DevOps & Testing",
         "ai_ml": "AI/ML",
         "backend": "Backend & DevOps",
         "frontend": "Frontend"
@@ -27,10 +47,13 @@
     },
     "about": {
       "command": "about --me",
-      "bio": "AI Developer with a software engineering background. I build custom AI tools that fit into existing workflows, helping people work smarter.",
-      "location": "Based in Ottawa, Canada.",
+      "bio": "AI Engineer with a software engineering background. I fine-tune LLMs with problem-specific context, build ML models that surface insights and predict outcomes, and engineer the software and pipelines around them for fast beta testing.",
+      "location": "Based in Ottawa, Canada; authorized to work in Canada without sponsorship (PGWP).",
       "interests": "Interests: reading, swimming, anime, series.",
-      "contact": "Contact: kevin.tchinda@kevs.qinsera.ca",
+      "contact_label": "Contact:",
+      "contact": "kevin.tchinda@kevs.qinsera.ca",
+      "copy_email": "Copy email",
+      "copied": "copied!",
       "resume_button": "Download Resume"
     },
     "navigation": {
@@ -39,28 +62,71 @@
       "about": "About",
       "back": "Back"
     },
+    "playables": {
+      "command": "playables --list",
+      "filters": {
+        "all": "All",
+        "tool": "Tools",
+        "ml": "ML",
+        "game": "Games"
+      },
+      "play_button": "Play",
+      "count_label": "{{count}} playables available",
+      "empty": "No playables in this category yet."
+    },
     "footer": {
       "github": "GitHub",
       "linkedin": "LinkedIn",
-      "email": "Email"
+      "email": "Email",
+      "toggle_show": "Show contact links",
+      "toggle_hide": "Hide contact links",
+      "swipe_hint": "Swipe down to hide · Swipe up to show",
+      "desktop_hint": "Click the handle below to toggle · or press / for commands"
     },
     "assistant": {
-      "responses": {
-        "about": "Kevin is an AI Developer and Software Engineer who builds custom AI tools that help people work smarter.",
-        "projects": "You can view my projects in the Projects section. They include Image Captioning, Churn Prediction, Language Detection, and more.",
-        "tech": "I work with Python, TensorFlow, PyTorch, FastAPI, Docker, React, Next.js, and many other technologies.",
-        "contact": "You can reach me at kevin.tchinda@kevs.qinsera.ca or via GitHub and LinkedIn links in the footer.",
-        "working": "I'm currently building interactive AI demos and expanding my portfolio with new projects.",
-        "default": "I'm not sure I understand. Try asking about my projects, tech stack, or how to contact me."
-      }
+      "title": "AI Assistant",
+      "greeting": "Hi! Ask me about Kevin's AI projects, LLM fine-tuning, skills, experience, education, or resume.",
+      "placeholder": "Ask about projects, skills, resume...",
+      "send": "Send",
+      "thinking": "Thinking...",
+      "reset_label": "Reset chat",
+      "close_label": "Close AI Assistant",
+      "open_label": "Open AI Assistant",
+      "mode_local": "Instant mode",
+      "suggestions": [
+        "Show RAG & LLM projects",
+        "What is Kevin's tech stack?",
+        "Experience & education",
+        "Show interactive playables",
+        "Resume & contact"
+      ]
+    },
+    "commands": {
+      "hint": "Click or press / to type a command (help)",
+      "placeholder": "type a command... (help)",
+      "unknown": "Unknown command. Type help for available commands.",
+      "help": "Commands: whoami · projects · tech · about · playables · lang en|fr · contact · resume · footer · clear"
+    },
+    "errors": {
+      "load_failed": "Failed to load portfolio data. Please try again.",
+      "retry": "Retry"
+    },
+    "not_found": {
+      "command": "cd --unknown",
+      "title": "404; Page not found",
+      "description": "That route doesn't exist in this terminal.",
+      "back_home": "Back home"
     }
   },
   "fr": {
     "whoami": {
       "command": "whoami",
       "name": "Kevin Tchinda",
-      "title": "Développeur IA / Ingénieur Logiciel",
-      "tagline": "Je construis des outils IA qui aident les gens à travailler plus intelligemment, pas plus durement."
+      "title": "Ingénieur IA",
+      "tagline": "Fine-tuning de LLM et conception de solutions ML; avec les logiciels et pipelines pour les tester et les déployer.",
+      "meta": "Ottawa, Canada; Bilingue (FR/EN)",
+      "quick_resume": "CV (EN)",
+      "quick_email": "Copier l'email"
     },
     "projects": {
       "command": "projets --liste",
@@ -69,12 +135,29 @@
         "demo": "Démo",
         "github": "GitHub"
       },
+      "status": {
+        "live": "En ligne",
+        "demo": "Démo",
+        "in_development": "En développement"
+      },
+      "links": {
+        "github": "GitHub",
+        "demo": "Démo"
+      },
+      "details_show": "détails",
+      "details_hide": "masquer les détails",
+      "wakeup_note": "Hébergé sur Render (gratuit); prévoir ~60s de démarrage après inactivité.",
+      "show_dev": "afficher en développement ({{count}})",
+      "hide_dev": "masquer en développement ({{count}})",
       "items_count": "{{count}} éléments"
     },
     "tech": {
       "command": "tech --stack",
       "categories": {
         "languages": "Langages",
+        "ai_llm": "IA & LLM",
+        "ml_data": "ML & Données",
+        "cloud_devops": "Cloud, DevOps & Tests",
         "ai_ml": "IA/ML",
         "backend": "Backend & DevOps",
         "frontend": "Frontend"
@@ -83,11 +166,14 @@
     },
     "about": {
       "command": "à-propos --moi",
-      "bio": "Développeur IA avec une formation en génie logiciel. Je construis des outils IA sur mesure qui s'intègrent aux flux de travail existants.",
-      "location": "Basé à Ottawa, Canada.",
+      "bio": "Ingénieur IA avec une formation en génie logiciel. J'affine des LLM avec le contexte métier, je conçois des modèles ML pour extraire des insights et prédire des résultats, et je développe les logiciels et pipelines permettant de les tester rapidement.",
+      "location": "Basé à Ottawa, Canada; autorisé à travailler au Canada sans parrainage (PTPD).",
       "interests": "Intérêts : lecture, natation, anime, séries.",
-      "contact": "Contact : kevin.tchinda@kevs.qinsera.ca",
-      "resume_button": "Télécharger CV"
+      "contact_label": "Contact :",
+      "contact": "kevin.tchinda@kevs.qinsera.ca",
+      "copy_email": "Copier l'email",
+      "copied": "copié !",
+      "resume_button": "Télécharger CV (EN)"
     },
     "navigation": {
       "projects": "Projets",
@@ -95,20 +181,60 @@
       "about": "À propos",
       "back": "Retour"
     },
+    "playables": {
+      "command": "playables --liste",
+      "filters": {
+        "all": "Tous",
+        "tool": "Outils",
+        "ml": "ML",
+        "game": "Jeux"
+      },
+      "play_button": "Lancer",
+      "count_label": "{{count}} playables disponibles",
+      "empty": "Aucun playable dans cette catégorie pour le moment."
+    },
     "footer": {
       "github": "GitHub",
       "linkedin": "LinkedIn",
-      "email": "Email"
+      "email": "Email",
+      "toggle_show": "Afficher les liens de contact",
+      "toggle_hide": "Masquer les liens de contact",
+      "swipe_hint": "Glissez vers le bas pour masquer · vers le haut pour afficher",
+      "desktop_hint": "Cliquez sur la poignée ci-dessous · ou appuyez sur / pour les commandes"
     },
     "assistant": {
-      "responses": {
-        "about": "Kevin est un développeur IA et ingénieur logiciel qui construit des outils intelligents pour aider les entreprises à travailler plus efficacement.",
-        "projects": "Vous pouvez voir mes projets dans la section Projets. Ils incluent la génération de légendes d'images, la prédiction d'attrition et la détection de langues.",
-        "tech": "Je travaille avec Python, TensorFlow, PyTorch, FastAPI, Docker, React, Next.js et bien d'autres technologies.",
-        "contact": "Vous pouvez me joindre à kevin.tchinda@kevs.qinsera.ca ou via les liens GitHub et LinkedIn dans le pied de page.",
-        "working": "Je développe actuellement des démos IA interactives et j'ajoute de nouveaux projets à mon portfolio.",
-        "default": "Je ne comprends pas bien. Essayez de demander quelque chose sur mes projets, ma stack technique ou comment me contacter."
-      }
+      "title": "Assistant IA",
+      "greeting": "Bonjour ! Posez-moi des questions sur les projets IA, le fine-tuning LLM, les compétences, l'expérience, la formation ou le CV de Kevin.",
+      "placeholder": "Projets, compétences, CV...",
+      "send": "Envoyer",
+      "thinking": "Réflexion...",
+      "reset_label": "Réinitialiser le chat",
+      "close_label": "Fermer l'assistant IA",
+      "open_label": "Ouvrir l'assistant IA",
+      "mode_local": "Mode instantané",
+      "suggestions": [
+        "Voir les projets RAG & LLM",
+        "Quelle est la stack technique ?",
+        "Expérience & formation",
+        "Voir les playables interactifs",
+        "CV & contact"
+      ]
+    },
+    "commands": {
+      "hint": "Cliquez ou appuyez sur / pour saisir une commande (help)",
+      "placeholder": "tapez une commande... (help)",
+      "unknown": "Commande inconnue. Tapez help pour la liste.",
+      "help": "Commandes : whoami · projects · tech · about · playables · lang en|fr · contact · resume · footer · clear"
+    },
+    "errors": {
+      "load_failed": "Impossible de charger les données du portfolio. Veuillez réessayer.",
+      "retry": "Réessayer"
+    },
+    "not_found": {
+      "command": "cd --inconnu",
+      "title": "404; Page introuvable",
+      "description": "Ce chemin n'existe pas dans ce terminal.",
+      "back_home": "Retour à l'accueil"
     }
   }
 }

@@ -1,0 +1,79 @@
+[
+  {
+    "id": 1,
+    "title": "AI Art Generator",
+    "title_fr": "Générateur d'Art IA",
+    "description": "Create unique artwork using TensorFlow.js style transfer",
+    "description_fr": "Créez des œuvres uniques grâce au transfert de style TensorFlow.js",
+    "type": "ml",
+    "icon": "color-palette-outline",
+    "path": "/playables/ai-art-generator/",
+    "enabled": false
+  },
+  {
+    "id": 2,
+    "title": "Asteroid Dodger",
+    "title_fr": "Asteroid Dodger",
+    "description": "Avoid asteroids and survive as long as you can",
+    "description_fr": "Évitez les astéroïdes et survivez le plus longtemps possible",
+    "type": "game",
+    "icon": "game-controller-outline",
+    "path": "/playables/asteroid-dodger/",
+    "enabled": false
+  },
+  {
+    "id": 3,
+    "title": "Text Sentiment Analyzer",
+    "title_fr": "Analyseur de Sentiments",
+    "description": "Analyze the emotional tone of any text using AI",
+    "description_fr": "Analysez le ton émotionnel de n'importe quel texte avec l'IA",
+    "type": "tool",
+    "icon": "analytics-outline",
+    "path": "/playables/sentiment-analyzer/",
+    "enabled": true
+  },
+  {
+    "id": 5,
+    "title": "Music Visualizer",
+    "title_fr": "Visualiseur Musical",
+    "description": "Real-time audio visualization with Web Audio API",
+    "description_fr": "Visualisation audio en temps réel avec l'API Web Audio",
+    "type": "tool",
+    "icon": "musical-notes-outline",
+    "path": "/playables/music-visualizer/",
+    "enabled": true
+  },
+  {
+    "id": 8,
+    "title": "Echo Runner",
+    "title_fr": "Echo Runner",
+    "description": "Endless runner through a magical library. Jump, slide, and collect echoes to score high.",
+    "description_fr": "Jeu de course infini dans une bibliothèque magique. Sautez, glissez et collectez des échos.",
+    "type": "game",
+    "icon": "game-controller-outline",
+    "path": "/playables/echo-runner/",
+    "enabled": false
+  },
+  {
+    "id": 9,
+    "title": "QR Code Generator",
+    "title_fr": "Générateur de Code QR",
+    "description": "Generate customizable QR codes with colors, logo, and styles.",
+    "description_fr": "Générez des codes QR personnalisables avec couleurs, logo et styles.",
+    "type": "tool",
+    "icon": "qr-code-outline",
+    "path": "/playables/qr-code-generator/",
+    "enabled": true
+  },
+  {
+    "id": 10,
+    "title": "Document Scanner",
+    "title_fr": "Scanner de Documents",
+    "description": "Real-time document detection and perspective correction using your camera.",
+    "description_fr": "Détection de documents et correction de perspective en temps réel via votre caméra.",
+    "type": "tool",
+    "icon": "scan-outline",
+    "path": "/playables/document-scanner/",
+    "enabled": true
+  }
+]

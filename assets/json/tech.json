@@ -1,0 +1,6 @@
+{
+  "languages": ["Python", "TypeScript", "JavaScript", "SQL", "Bash"],
+  "ai_llm": ["LLMs", "RAG", "LLM Fine-tuning", "Prompt Engineering", "LangChain", "LangGraph", "CrewAI", "n8n", "Hugging Face", "Pydantic", "Ollama", "llama-cpp-python"],
+  "ml_data": ["PyTorch", "TensorFlow", "scikit-learn", "NumPy", "Pandas", "MLflow", "Weights & Biases", "FAISS", "ChromaDB"],
+  "cloud_devops": ["AWS", "Azure", "GCP", "Docker", "Kubernetes", "FastAPI", "Django", "PostgreSQL", "REST APIs", "CI/CD", "PyTest", "Git"]
+}

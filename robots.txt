@@ -1,3 +1,12 @@
 User-agent: *
 Allow: /
+Disallow: /serverless/
+Disallow: /my-tts-api/
+Disallow: /playables/ai-art-generator/
+Disallow: /playables/asteroid-dodger/
+Disallow: /playables/cosmic-explorer/
+Disallow: /playables/echo-runner/
+Disallow: /playables/common/
+Disallow: /assets/json/projects.old.json
+
 Sitemap: https://kevin-tchinda.github.io/sitemap.xml

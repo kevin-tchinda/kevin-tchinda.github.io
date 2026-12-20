@@ -6,7 +6,7 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
     <meta name="theme-color" content="#C45C3A">
     <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
-    <title>Kevin, Tchinda Ndiffo | AI Engineer | Full-Stack Developer | Cybersecurity Analyst</title>
+    <title>Kevin, Tchinda Ndiffo | AI Engineer</title>
 
     <!-- Google Fonts -->
     <link
@@ -29,13 +29,36 @@
     <link rel="icon" type="image/svg+xml" href="/favicon.svg">
 
     <!--SEO -->
-    <meta property="og:title" content="Kevin, Tchinda Ndiffo | AI Engineer | Full-Stack Developer | Cybersecurity Analyst">
-    <meta name="description" content="I help people and companies maximize productivity and work more efficiently by building custom AI tools that fit their workflow.">
-    <meta property="og:url" content="https://kevin-tchinda.github.io">
+    <link rel="canonical" href="https://kevin-tchinda.github.io/">
+    <meta name="robots" content="index, follow">
+    <meta property="og:title" content="Kevin, Tchinda Ndiffo | AI Engineer">
+    <meta name="description"
+        content="AI Engineer fine-tuning LLMs and building ML-driven solutions; plus the software and pipelines to test and ship them.">
+    <meta property="og:description"
+        content="AI Engineer fine-tuning LLMs and building ML-driven solutions; plus the software and pipelines to test and ship them.">
+    <meta property="og:url" content="https://kevin-tchinda.github.io/">
     <meta property="og:type" content="website">
     <meta property="og:site_name" content="Kevin, Tchinda Ndiffo">
-    <meta property="og:image" content="https://kevin-tchinda.github.io/assets/og-image.svg">
+    <meta property="og:image" content="https://kevin-tchinda.github.io/assets/img/og-image.png">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:title" content="Kevin, Tchinda Ndiffo | AI Engineer">
+    <meta name="twitter:description"
+        content="AI Engineer fine-tuning LLMs and building ML-driven solutions; plus the software and pipelines to test and ship them.">
+    <meta name="twitter:image" content="https://kevin-tchinda.github.io/assets/img/og-image.png">
     <meta name="google-site-verification" content="kwswp0qOv6mOQDaf510yOMOagNFRbeeXkBZn6KkNyYs" />
+    <script type="application/ld+json">
+    {
+        "@context": "https://schema.org",
+        "@type": "Person",
+        "name": "Kevin Tchinda Ndiffo",
+        "jobTitle": "AI Engineer",
+        "url": "https://kevin-tchinda.github.io/",
+        "sameAs": [
+            "https://github.com/kevin-tchinda",
+            "https://linkedin.com/in/kevinntchinda"
+        ]
+    }
+    </script>
 </head>
 
 <body>
@@ -45,12 +68,15 @@
         <header>
             <div class="container">
                 <div class="header-inner">
-                    <div class="logo">
+                    <a href="#whoami" class="logo" id="logoLink" aria-label="Home">
                         <!-- <img src="assets/img/logo.svg" alt="Kevin Tchinda" class="logo-img" onerror="this.style.display='none'"> -->
                         <span class="prompt">>_</span> kevin.tchinda
-                    </div>
+                    </a>
                     <div class="header-right">
-                        <button class="ai-toggle" id="aiToggle" aria-label="AI Assistant">
+                        <button class="lang-toggle" id="langToggle" type="button"
+                            aria-label="Switch language">FR</button>
+                        <button class="ai-toggle" id="aiToggle" type="button" aria-label="AI Assistant"
+                            aria-expanded="false" aria-controls="aiPanel">
                             <ion-icon name="chatbubble-ellipses-outline"></ion-icon>
                         </button>
                     </div>
@@ -78,7 +104,7 @@
             <div class="container">
                 <div class="playables-header">
                     <div class="command-header">
-                        <span class="command-text">>_ playables --list</span>
+                        <span class="command-text" id="playablesCommand">>_ playables --list</span>
                     </div>
                     <h2 class="playables-title">
                         <span class="playables-title-word">P</span>
@@ -93,6 +119,10 @@
                     </h2>
                 </div>
 
+                <div class="filter-bar playables-filters" id="playablesFilters" hidden>
+                    <!-- Playable category filters injected when 2+ categories exist -->
+                </div>
+
                 <div class="playables-grid" id="playablesGrid">
                     <!-- Playables will be injected by JavaScript -->
                 </div>
@@ -101,34 +131,45 @@
             </div>
         </section>
 
-        <!-- Footer (hidden by default, swipe to show) -->
+        <!-- Footer Toggle Handle (desktop & keyboard accessible) -->
+        <button id="footerHandle" class="footer-handle" type="button" aria-expanded="false" aria-controls="footer"
+            aria-label="Show contact links">
+            <ion-icon name="chevron-up-outline" aria-hidden="true"></ion-icon>
+        </button>
+
+        <!-- Footer (hidden by default, toggle or swipe to show) -->
         <footer id="footer" class="footer hidden">
             <div class="container">
                 <div class="footer-links">
                     <a href="https://github.com/kevin-tchinda" target="_blank" rel="noopener noreferrer">
                         <ion-icon name="logo-github"></ion-icon>
-                        GitHub
+                        <span id="footerGithub">GitHub</span>
                     </a>
                     <a href="https://linkedin.com/in/kevinntchinda" target="_blank" rel="noopener noreferrer">
                         <ion-icon name="logo-linkedin"></ion-icon>
-                        LinkedIn
+                        <span id="footerLinkedin">LinkedIn</span>
                     </a>
                     <a href="mailto:kevin.tchinda@kevs.qinsera.ca">
                         <ion-icon name="mail-outline"></ion-icon>
-                        Email
+                        <span id="footerEmail">Email</span>
                     </a>
                 </div>
-                <p class="footer-note">Swipe down to hide · Swipe up to show</p>
+                <p class="footer-note" id="footerNote">Swipe down to hide · Swipe up to show</p>
             </div>
         </footer>
 
         <!-- AI Assistant Panel -->
-        <div id="aiPanel" class="ai-panel hidden">
+        <div id="aiPanel" class="ai-panel hidden" role="dialog" aria-modal="false" aria-label="AI Assistant">
             <div class="ai-panel-header">
-                <span class="prompt">>_</span> AI Assistant
-                <button class="ai-close" id="aiClose">
-                    <ion-icon name="close-outline"></ion-icon>
-                </button>
+                <span><span class="prompt">>_</span> <span id="aiPanelTitle">AI Assistant</span></span>
+                <div class="ai-header-actions">
+                    <button class="ai-reset" id="aiReset" type="button" aria-label="Reset chat" title="Reset chat">
+                        <ion-icon name="refresh-outline"></ion-icon>
+                    </button>
+                    <button class="ai-close" id="aiClose" type="button" aria-label="Close AI Assistant">
+                        <ion-icon name="close-outline"></ion-icon>
+                    </button>
+                </div>
             </div>
             <div class="ai-panel-content">
                 <div class="ai-messages" id="aiMessages">

@@ -1,0 +1,55 @@
+{
+  "name": "Kevin Tchinda Ndiffo",
+  "location": "Ottawa, Canada",
+  "work_auth": "Open work permit (PGWP); authorized to work in Canada without sponsorship",
+  "work_auth_fr": "Permis de travail ouvert (PTPD); autorisé à travailler au Canada sans parrainage",
+  "languages_spoken": "Bilingual (English / French)",
+  "languages_spoken_fr": "Bilingue (Français / Anglais)",
+  "email": "kevin.tchinda@kevs.qinsera.ca",
+  "github": "https://github.com/kevin-tchinda",
+  "linkedin": "https://linkedin.com/in/kevinntchinda",
+  "experience": [
+    {
+      "role": "Full-Stack Software Engineer",
+      "company": "Leckpa Group SARL",
+      "location": "Yaoundé, Cameroon",
+      "period": "11/2021 to 05/2023",
+      "summary": "Built and maintained Python/Django and PostgreSQL backend services for web, iOS, and Android; handled testing, security hardening, deployments, and supervised an intern.",
+      "summary_fr": "Développement et maintenance de services backend Python/Django et PostgreSQL (web, iOS, Android); tests, sécurité, déploiements et encadrement d'un stagiaire."
+    },
+    {
+      "role": "Software Developer Intern",
+      "company": "Leckpa Group SARL",
+      "location": "Yaoundé, Cameroon",
+      "period": "08/2021 to 10/2021",
+      "summary": "Contributed to frontend, backend, and UI design using TypeScript, Angular, Ionic, Capacitor, Python, Django, and PostgreSQL.",
+      "summary_fr": "Contribution frontend, backend et UI avec TypeScript, Angular, Ionic, Capacitor, Python, Django et PostgreSQL."
+    }
+  ],
+  "education": [
+    {
+      "degree": "Ontario College Diploma, Artificial Intelligence in Computer Science (Distinction; GPA 3.9)",
+      "degree_fr": "Diplôme d'études collégiales de l'Ontario, Intelligence artificielle en informatique (Distinction; moyenne 3.9)",
+      "school": "La Cité, Institute of Arts and Applied Technology",
+      "period": "2024 to 2026"
+    },
+    {
+      "degree": "Bachelor's Degree in Mathematics and Computer Sciences (IT Security)",
+      "degree_fr": "Baccalauréat en mathématiques et informatique (Sécurité TI)",
+      "school": "University of Yaoundé I",
+      "period": "2016 to 2020"
+    }
+  ],
+  "extra_projects": [
+    {
+      "name": "Hotel Chatbot RAG Assistant",
+      "summary": "Fine-tuned Llama 3B, Mistral 7B, and Qwen 2.5 7B Instruct on official FAQ data; compared zero-shot, few-shot, and chain-of-thought prompting using LangGraph, LangChain, Ollama, Pydantic, and PyTorch.",
+      "summary_fr": "Fine-tuning de Llama 3B, Mistral 7B et Qwen 2.5 7B Instruct sur la FAQ officielle; comparaison zero-shot, few-shot et chain-of-thought avec LangGraph, LangChain, Ollama, Pydantic et PyTorch."
+    },
+    {
+      "name": "Clinical Guidance Conversational Agent (Capstone)",
+      "summary": "La Cité capstone project using LangChain and LLMs to support clinical guidance workflows.",
+      "summary_fr": "Projet synthèse à La Cité utilisant LangChain et des LLM pour soutenir des flux de guidage clinique."
+    }
+  ]
+}

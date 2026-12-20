@@ -3,37 +3,117 @@
     "id": 6,
     "name": "Civil Code Assistant",
     "description": "Ask questions about the Civil Code of Québec and get answers based on official articles.",
+    "description_fr": "Posez des questions sur le Code civil du Québec et obtenez des réponses basées sur les articles officiels.",
     "github": "https://github.com/kevin-tchinda/kevin-tchinda.github.io/tree/gh-pages/serverless",
-    "demo": "/projects/legal-assistant",
-    "tech": ["Python", "FastAPI", "ChromaDB", "OpenAI SDK", "RailWay"]
+    "demo": "/projects/legal-assistant/",
+    "status": "live",
+    "render_wakeup": true,
+    "wakeup_url": "https://ccq-assistant-api.onrender.com",
+    "tech": ["Python", "FastAPI", "ChromaDB", "OpenAI GPT-4o-mini", "Docker", "Render"],
+    "details": [
+      "Scraped official Civil Code of Québec articles from Légis Québec into structured JSON with book, title, chapter, and section metadata.",
+      "Generated multilingual embeddings (distiluse-base-multilingual-cased) in batches and indexed them in ChromaDB.",
+      "Built a FastAPI RAG endpoint (/ask) using GPT-4o-mini with EN/FR language matching, clarifying questions before retrieval, and cited article numbers.",
+      "Containerized with Docker and deployed the API on Render with a static chat UI and article viewer on GitHub Pages."
+    ],
+    "details_fr": [
+      "Extraction des articles officiels du Code civil du Québec depuis Légis Québec en JSON structuré avec métadonnées (livre, titre, chapitre, section).",
+      "Génération d'embeddings multilingues (distiluse-base-multilingual-cased) par lots et indexation dans ChromaDB.",
+      "Création d'un endpoint RAG FastAPI (/ask) avec GPT-4o-mini, respect strict de la langue EN/FR, questions de clarification et citations d'articles.",
+      "Conteneurisation Docker et déploiement de l'API sur Render avec une interface statique et une vue article sur GitHub Pages."
+    ]
   },
   {
     "id": 7,
     "name": "Ottawa Collision Zones",
     "description": "Interactive map of high-risk traffic accident zones in Ottawa. Get directions and see which zones intersect your route.",
+    "description_fr": "Carte interactive des zones d'accidents à haut risque à Ottawa. Obtenez un itinéraire et voyez les zones traversées.",
     "github": "https://github.com/kevin-tchinda/competition-innovacite",
     "demo": "/projects/ottawa-collision-zones/",
-    "tech": ["Python", "Scikit-learn", "Google Maps API", "JavaScript", "HTML/CSS"]
+    "status": "live",
+    "render_wakeup": false,
+    "tech": ["Python", "DBSCAN", "scikit-learn", "Google Maps API", "JavaScript"],
+    "details": [
+      "Cleaned and analyzed 94,406 City of Ottawa collision records (2017 to 2024) for the InnovaCité Competition 2026.",
+      "Applied DBSCAN spatial clustering, grouping 89% of accidents into 1,404 clusters scored by injury rate, weather, and road conditions.",
+      "Exported cluster boundaries, heatmap weights, and clickable collision markers to static JSON.",
+      "Built an interactive Google Maps frontend with Places autocomplete and route intersection checks."
+    ],
+    "details_fr": [
+      "Nettoyage et analyse de 94 406 dossiers de collisions de la Ville d'Ottawa (2017 à 2024) pour la compétition InnovaCité 2026.",
+      "Clustering spatial DBSCAN regroupant 89 % des accidents en 1 404 zones caractérisées par taux de blessures, météo et état des routes.",
+      "Export des zones à risque, poids de heatmap et points cliquables vers un JSON statique.",
+      "Développement d'une interface Google Maps interactive avec autocomplétion et détection des zones sur l'itinéraire."
+    ]
+  },
+  {
+    "id": 8,
+    "name": "Firon AI Bot",
+    "description": "Full-stack RAG chatbot demo and interactive pitch dashboard built for a roofing company to automate customer responses and lead capture.",
+    "description_fr": "Chatbot RAG full-stack et tableau de bord interactif conçu pour une entreprise de toiture afin d'automatiser les réponses clients.",
+    "note": "Demo project created for a company to showcase freelance capabilities.",
+    "note_fr": "Projet de démonstration réalisé pour une entreprise afin d'illustrer mes compétences en freelance.",
+    "github": "https://github.com/kevin-tchinda/firon-ai-bot",
+    "demo": "/projects/firon-ai-bot/",
+    "status": "demo",
+    "render_wakeup": true,
+    "wakeup_url": "https://firon-ai-bot.onrender.com",
+    "tech": ["FastAPI", "LangChain", "ChromaDB", "OpenAI GPT-4o-mini", "Vanilla JS", "Render"],
+    "details": [
+      "Built a FastAPI RAG backend with ChromaDB retrieval and OpenAI GPT-4o-mini grounded in roofing company documentation.",
+      "Added intent classification (high-intent, researching, casual) to guide conversations toward lead handoff.",
+      "Engineered a dependency-free vanilla JavaScript chat widget featuring speech-to-text input.",
+      "Paired the widget with an interactive pitch dashboard illustrating automated response flows and estimated savings."
+    ],
+    "details_fr": [
+      "Développement d'un backend RAG FastAPI avec ChromaDB et OpenAI GPT-4o-mini ancré sur la documentation de l'entreprise.",
+      "Ajout d'une classification d'intention (forte intention, recherche, informel) pour orienter les prospects vers un transfert.",
+      "Conception d'un widget de chat en JavaScript natif sans dépendances avec dictée vocale.",
+      "Intégration à un tableau de bord de présentation interactif illustrant l'automatisation des réponses."
+    ]
   },
   {
     "id": 3,
     "name": "Language Detection API",
+    "description": "NLP API using a BiLSTM model to detect the language of input text in real time.",
+    "description_fr": "API NLP basée sur un modèle BiLSTM pour détecter la langue d'un texte en temps réel.",
     "github": "https://github.com/kevin-tchinda/language-detection-nlp",
-    "demo": "https://language-detection-nlp.up.railway.app",
-    "tech": ["Python", "BiLSTM", "Streamlit", "Railway"]
+    "demo": "https://language-detection-nlp-4fxs.onrender.com",
+    "status": "live",
+    "render_wakeup": true,
+    "wakeup_url": "https://language-detection-nlp-4fxs.onrender.com",
+    "tech": ["Python", "BiLSTM", "Streamlit", "Render"],
+    "details": [
+      "Trained a BiLSTM sequence classification model to identify the language of input text.",
+      "Wrapped the model in an interactive Streamlit web interface for quick testing.",
+      "Deployed the demo publicly on Render."
+    ],
+    "details_fr": [
+      "Entraînement d'un modèle de classification séquentielle BiLSTM pour identifier la langue d'un texte.",
+      "Intégration du modèle dans une interface Streamlit interactive pour des tests rapides.",
+      "Déploiement public de la démo sur Render."
+    ]
   },
   {
     "id": 4,
     "name": "Anime Character Generator",
+    "description": "",
+    "description_fr": "",
     "github": null,
     "demo": null,
+    "status": "in_development",
+    "render_wakeup": false,
     "tech": ["Python", "Stable Diffusion", "Gradio"]
   },
   {
     "id": 5,
     "name": "AI Song Generator",
+    "description": "",
+    "description_fr": "",
     "github": null,
     "demo": null,
+    "status": "in_development",
+    "render_wakeup": false,
     "tech": ["Python", "Transformers", "MusicLM"]
   }
 ]

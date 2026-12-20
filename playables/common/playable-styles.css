@@ -1,3 +1,20 @@
+/* Shared warm-dark design tokens (matches css/styles.css) */
+:root {
+    --bg-primary: #1C1A17;
+    --bg-surface: #2C2824;
+    --bg-surface-lighter: #3A342E;
+    --border: #4A423C;
+    --text-primary: #F5F0E8;
+    --text-secondary: #C8C0B5;
+    --text-muted: #A0968A;
+    --accent-primary: #C45C3A;
+    --accent-secondary: #E6B85C;
+    --accent-danger: #F64A4A;
+    --hover-bg: #4A2A1E;
+    --footer-bg: #2A2420;
+    --shadow: rgba(0, 0, 0, 0.3);
+}
+
 /* Shared styles for all playables */
 * {
     margin: 0;
