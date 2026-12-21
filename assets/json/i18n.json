@@ -19,8 +19,16 @@
       "status": {
         "live": "Live",
         "demo": "Demo",
+        "completed": "Completed",
         "in_development": "In development"
       },
+      "health": {
+        "checking": "Checking Render status...",
+        "awake": "Render awake; fast start",
+        "sleeping": "Render sleeping; allow ~60s to wake",
+        "unknown": "Hosted on Render free tier; allow ~60s to wake after inactivity."
+      },
+      "pipeline_label": "Pipeline",
       "links": {
         "github": "GitHub",
         "demo": "Demo"
@@ -72,7 +80,11 @@
       },
       "play_button": "Play",
       "count_label": "{{count}} playables available",
-      "empty": "No playables in this category yet."
+      "showing_label": "showing {{shown}} of {{total}} playables",
+      "search_placeholder": "filter playables...",
+      "show_all": "show all {{count}} playables",
+      "show_less": "show fewer playables",
+      "empty": "No playables match your filter."
     },
     "footer": {
       "github": "GitHub",
@@ -116,6 +128,30 @@
       "title": "404; Page not found",
       "description": "That route doesn't exist in this terminal.",
       "back_home": "Back home"
+    },
+    "shell": {
+      "toggle": "shell",
+      "title": "kevin.tchinda / shell",
+      "exit": "Exit",
+      "tab_terminal": "Terminal",
+      "tab_inspector": "Inspector",
+      "prompt_placeholder": "type a command... (Tab to complete)",
+      "welcome": "Interactive workspace loaded from live portfolio JSON. Type help or click a pane tab above.",
+      "tip": "Try: ls, cat hotel, tech, resume, ask rag projects",
+      "open_pdf": "Open PDF in new tab",
+      "ask_empty": "Usage: ask <your question>",
+      "cat_empty": "Usage: cat <project-name> (e.g. cat civil, cat hotel)",
+      "project_not_found": "Project not found. Run ls to see available projects.",
+      "unknown": "Unknown command. Type help for available commands.",
+      "panes": {
+        "projects": "projects",
+        "tech": "tech",
+        "about": "about",
+        "resume": "resume",
+        "playables": "playables",
+        "ai": "ai"
+      },
+      "help_text": "Commands: help · whoami · ls / projects · cat <name> · tech · about · resume · playables · ask <question> · lang en|fr · contact · clear · exit"
     }
   },
   "fr": {
@@ -138,8 +174,16 @@
       "status": {
         "live": "En ligne",
         "demo": "Démo",
+        "completed": "Complété",
         "in_development": "En développement"
       },
+      "health": {
+        "checking": "Vérification Render...",
+        "awake": "Render actif; démarrage rapide",
+        "sleeping": "Render en veille; prévoir ~60s",
+        "unknown": "Hébergé sur Render (gratuit); prévoir ~60s de démarrage après inactivité."
+      },
+      "pipeline_label": "Pipeline",
       "links": {
         "github": "GitHub",
         "demo": "Démo"
@@ -191,7 +235,11 @@
       },
       "play_button": "Lancer",
       "count_label": "{{count}} playables disponibles",
-      "empty": "Aucun playable dans cette catégorie pour le moment."
+      "showing_label": "{{shown}} sur {{total}} playables affichés",
+      "search_placeholder": "filtrer les playables...",
+      "show_all": "afficher les {{count}} playables",
+      "show_less": "afficher moins",
+      "empty": "Aucun playable ne correspond au filtre."
     },
     "footer": {
       "github": "GitHub",
@@ -235,6 +283,30 @@
       "title": "404; Page introuvable",
       "description": "Ce chemin n'existe pas dans ce terminal.",
       "back_home": "Retour à l'accueil"
+    },
+    "shell": {
+      "toggle": "shell",
+      "title": "kevin.tchinda / shell",
+      "exit": "Quitter",
+      "tab_terminal": "Terminal",
+      "tab_inspector": "Inspecteur",
+      "prompt_placeholder": "tapez une commande... (Tab pour compléter)",
+      "welcome": "Espace interactif chargé depuis les JSON du portfolio. Tapez help ou cliquez sur un onglet.",
+      "tip": "Essayez : ls, cat hotel, tech, resume, ask projets rag",
+      "open_pdf": "Ouvrir le PDF",
+      "ask_empty": "Utilisation : ask <votre question>",
+      "cat_empty": "Utilisation : cat <nom-projet> (ex. cat civil, cat hotel)",
+      "project_not_found": "Projet introuvable. Tapez ls pour la liste.",
+      "unknown": "Commande inconnue. Tapez help pour les commandes disponibles.",
+      "panes": {
+        "projects": "projets",
+        "tech": "tech",
+        "about": "à-propos",
+        "resume": "cv",
+        "playables": "playables",
+        "ai": "ia"
+      },
+      "help_text": "Commandes : help · whoami · ls / projects · cat <nom> · tech · about · resume · playables · ask <question> · lang en|fr · contact · clear · exit"
     }
   }
 }

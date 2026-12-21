@@ -75,5 +75,115 @@
     "icon": "scan-outline",
     "path": "/playables/document-scanner/",
     "enabled": true
+  },
+  {
+    "id": 11,
+    "title": "Embedding Explorer",
+    "title_fr": "Explorateur d'Embeddings",
+    "description": "Interactive 2D PCA map and cosine similarity explorer running all-MiniLM-L6-v2 right in your browser.",
+    "description_fr": "Carte PCA 2D interactive et explorateur de similarité cosinus exécutant all-MiniLM-L6-v2 dans le navigateur.",
+    "type": "ml",
+    "icon": "git-network-outline",
+    "path": "/playables/embedding-explorer/",
+    "enabled": true
+  },
+  {
+    "id": 12,
+    "title": "Neural Net Playground",
+    "title_fr": "Bac à Sable Réseau de Neurones",
+    "description": "Drop points and watch a pure-JS neural network learn live decision boundaries with a real-time loss curve.",
+    "description_fr": "Placez des points et observez un réseau de neurones en JS pur apprendre des frontières de décision en direct.",
+    "type": "ml",
+    "icon": "pulse-outline",
+    "path": "/playables/neural-playground/",
+    "enabled": true
+  },
+  {
+    "id": 13,
+    "title": "Gravity Slingshot",
+    "title_fr": "Fronde Gravitationnelle",
+    "description": "Drag to launch planets, stars, and black holes into N-body orbits with glowing trails and collisions.",
+    "description_fr": "Glissez pour lancer des planètes, étoiles et trous noirs en orbite N-corps avec traînées et collisions.",
+    "type": "game",
+    "icon": "planet-outline",
+    "path": "/playables/gravity-sandbox/",
+    "enabled": true
+  },
+  {
+    "id": 14,
+    "title": "Falling-Sand Toy",
+    "title_fr": "Bac à Sable Physique",
+    "description": "Paint sand, water, wood, fire, steam, acid, and stone in a live cellular automata physics sandbox.",
+    "description_fr": "Dessinez avec du sable, de l'eau, du bois, du feu, de la vapeur, de l'acide et de la pierre en direct.",
+    "type": "game",
+    "icon": "flame-outline",
+    "path": "/playables/falling-sand/",
+    "enabled": true
+  },
+  {
+    "id": 15,
+    "title": "Evolution Dots",
+    "title_fr": "Points Évolutifs",
+    "description": "Watch tiny dots evolve smarter paths around walls you draw using a live genetic algorithm.",
+    "description_fr": "Observez des points faire évoluer des trajectoires autour des murs que vous dessinez via algorithme génétique.",
+    "type": "ml",
+    "icon": "bug-outline",
+    "path": "/playables/evolution-dots/",
+    "enabled": true
+  },
+  {
+    "id": 16,
+    "title": "Reflex Lab",
+    "title_fr": "Labo de Réflexes",
+    "description": "Five-round millisecond reaction-time test with false-start buzzer, chart, and saved personal best.",
+    "description_fr": "Test de temps de réaction en 5 manches avec alerte de faux départ, graphique et record local.",
+    "type": "tool",
+    "icon": "timer-outline",
+    "path": "/playables/reflex-lab/",
+    "enabled": true
+  },
+  {
+    "id": 17,
+    "title": "Decision Wheel",
+    "title_fr": "Roue de Décision",
+    "description": "Weighted physics spinner with tick audio, confetti bursts, and elimination mode.",
+    "description_fr": "Roue pondérée avec physique réaliste, son de tic, confettis et mode élimination.",
+    "type": "tool",
+    "icon": "sync-circle-outline",
+    "path": "/playables/decision-wheel/",
+    "enabled": true
+  },
+  {
+    "id": 18,
+    "title": "Beat Sequencer",
+    "title_fr": "Séquenceur de Rythme",
+    "description": "16-step Web Audio drum and bass groove box with tap tempo, swing, and presets.",
+    "description_fr": "Boîte à rythmes 16 pas en Web Audio avec tap tempo, swing et préréglages.",
+    "type": "tool",
+    "icon": "grid-outline",
+    "path": "/playables/beat-sequencer/",
+    "enabled": true
+  },
+  {
+    "id": 19,
+    "title": "Typing Speed Test",
+    "title_fr": "Test de Vitesse de Frappe",
+    "description": "Practice Python, JS, SQL, English, or French snippets with live WPM, accuracy, and missed keys.",
+    "description_fr": "Pratiquez Python, JS, SQL, anglais ou français avec WPM, précision et touches manquées en direct.",
+    "type": "tool",
+    "icon": "keypad-outline",
+    "path": "/playables/typing-test/",
+    "enabled": true
+  },
+  {
+    "id": 20,
+    "title": "ASCII Art Studio",
+    "title_fr": "Studio d'Art ASCII",
+    "description": "Convert images or live webcam video into warm-dark terminal ASCII and block art.",
+    "description_fr": "Convertissez des images ou votre webcam en art ASCII et blocs terminal en direct.",
+    "type": "tool",
+    "icon": "code-slash-outline",
+    "path": "/playables/ascii-art/",
+    "enabled": true
   }
 ]

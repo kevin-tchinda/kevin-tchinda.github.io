@@ -42,11 +42,6 @@
   ],
   "extra_projects": [
     {
-      "name": "Hotel Chatbot RAG Assistant",
-      "summary": "Fine-tuned Llama 3B, Mistral 7B, and Qwen 2.5 7B Instruct on official FAQ data; compared zero-shot, few-shot, and chain-of-thought prompting using LangGraph, LangChain, Ollama, Pydantic, and PyTorch.",
-      "summary_fr": "Fine-tuning de Llama 3B, Mistral 7B et Qwen 2.5 7B Instruct sur la FAQ officielle; comparaison zero-shot, few-shot et chain-of-thought avec LangGraph, LangChain, Ollama, Pydantic et PyTorch."
-    },
-    {
       "name": "Clinical Guidance Conversational Agent (Capstone)",
       "summary": "La Cité capstone project using LangChain and LLMs to support clinical guidance workflows.",
       "summary_fr": "Projet synthèse à La Cité utilisant LangChain et des LLM pour soutenir des flux de guidage clinique."

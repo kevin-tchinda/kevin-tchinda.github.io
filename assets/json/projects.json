@@ -10,6 +10,8 @@
     "render_wakeup": true,
     "wakeup_url": "https://ccq-assistant-api.onrender.com",
     "tech": ["Python", "FastAPI", "ChromaDB", "OpenAI GPT-4o-mini", "Docker", "Render"],
+    "pipeline_label": "RAG pipeline",
+    "pipeline": ["Légis Québec", "Structured JSON", "Multilingual Embed", "ChromaDB", "GPT-4o-mini", "Cited Answer"],
     "details": [
       "Scraped official Civil Code of Québec articles from Légis Québec into structured JSON with book, title, chapter, and section metadata.",
       "Generated multilingual embeddings (distiluse-base-multilingual-cased) in batches and indexed them in ChromaDB.",
@@ -33,6 +35,8 @@
     "status": "live",
     "render_wakeup": false,
     "tech": ["Python", "DBSCAN", "scikit-learn", "Google Maps API", "JavaScript"],
+    "pipeline_label": "Spatial clustering pipeline",
+    "pipeline": ["94,406 Records", "Clean & Filter", "DBSCAN (1,404)", "Risk Scoring", "Maps JSON", "Route Check"],
     "details": [
       "Cleaned and analyzed 94,406 City of Ottawa collision records (2017 to 2024) for the InnovaCité Competition 2026.",
       "Applied DBSCAN spatial clustering, grouping 89% of accidents into 1,404 clusters scored by injury rate, weather, and road conditions.",
@@ -59,6 +63,8 @@
     "render_wakeup": true,
     "wakeup_url": "https://firon-ai-bot.onrender.com",
     "tech": ["FastAPI", "LangChain", "ChromaDB", "OpenAI GPT-4o-mini", "Vanilla JS", "Render"],
+    "pipeline_label": "Lead-capture RAG pipeline",
+    "pipeline": ["Company Docs", "ChromaDB", "Intent Classifier", "GPT-4o-mini", "JS Voice Widget", "Lead Handoff"],
     "details": [
       "Built a FastAPI RAG backend with ChromaDB retrieval and OpenAI GPT-4o-mini grounded in roofing company documentation.",
       "Added intent classification (high-intent, researching, casual) to guide conversations toward lead handoff.",
@@ -73,6 +79,35 @@
     ]
   },
   {
+    "id": 9,
+    "name": "Hotel RAG Assistant",
+    "description": "Local privacy-first RAG assistant and QLoRA style fine-tuning comparison built for Hôtel de la Promenade employees in Ottawa.",
+    "description_fr": "Assistant RAG local axé sur la confidentialité et comparaison fine-tuning QLoRA conçus pour les employés de l'Hôtel de la Promenade à Ottawa.",
+    "note": "Runs locally via Gradio (no hosted URL); built with contributor @VivanBoy.",
+    "note_fr": "Exécuté localement via Gradio (pas de démo hébergée); réalisé avec le contributeur @VivanBoy.",
+    "github": "https://github.com/kevin-tchinda/hotel-rag-assistant",
+    "demo": null,
+    "status": "completed",
+    "render_wakeup": false,
+    "tech": ["Python", "FAISS", "all-MiniLM-L6-v2", "Llama 3.2 3B", "Qwen2.5 3B", "QLoRA", "llama-cpp-python", "Gradio"],
+    "pipeline_label": "RAG pipeline (factual)",
+    "pipeline": ["6 Internal PDFs", "512-char Chunks", "MiniLM-L6-v2", "FAISS (k=3)", "Llama 3.2 3B Q4"],
+    "alt_pipeline_label": "QLoRA pipeline (style/tone)",
+    "alt_pipeline": ["30 FAQ Pairs", "QLoRA 4-bit", "Qwen2.5 3B", "Early Stopping", "Tone vs. Facts"],
+    "details": [
+      "RAG track: chunked 6 internal PDFs (collective agreement, policies, procedures) into 512-character segments and indexed 384-dim all-MiniLM-L6-v2 embeddings in FAISS.",
+      "Retrieved the top 3 passages per query and passed them to a quantized Llama 3.2 3B GGUF (Q4_K_M) model via llama-cpp-python inside a local Gradio app.",
+      "Fine-tuning track: adapted Qwen2.5 3B with QLoRA (4-bit + LoRA adapters + early stopping) on 30 official FAQ Q&A pairs to mirror the hotel's warm tone.",
+      "Key finding: QLoRA captured style convincingly on 30 examples, yet invented factual details (rates, schedules) missing from the FAQ; RAG proved safer for production accuracy."
+    ],
+    "details_fr": [
+      "Volet RAG : découpage de 6 PDF internes (convention collective, politiques, procédures) en segments de 512 caractères et indexation FAISS via all-MiniLM-L6-v2 (384 dim).",
+      "Récupération des 3 passages les plus pertinents transmis à Llama 3.2 3B GGUF (Q4_K_M) exécuté via llama-cpp-python dans une interface Gradio locale.",
+      "Volet fine-tuning : adaptation de Qwen2.5 3B par QLoRA (4-bit + adaptateurs LoRA + early stopping) sur 30 paires Q/R de la FAQ officielle.",
+      "Conclusion clé : QLoRA reproduit bien le ton chaleureux sur 30 exemples mais invente des faits absents de la FAQ (tarifs, horaires); le RAG reste privilégié pour l'exactitude en production."
+    ]
+  },
+  {
     "id": 3,
     "name": "Language Detection API",
     "description": "NLP API using a BiLSTM model to detect the language of input text in real time.",
@@ -83,6 +118,8 @@
     "render_wakeup": true,
     "wakeup_url": "https://language-detection-nlp-4fxs.onrender.com",
     "tech": ["Python", "BiLSTM", "Streamlit", "Render"],
+    "pipeline_label": "NLP inference pipeline",
+    "pipeline": ["Input Text", "BiLSTM Model", "Streamlit UI", "Render Deploy"],
     "details": [
       "Trained a BiLSTM sequence classification model to identify the language of input text.",
       "Wrapped the model in an interactive Streamlit web interface for quick testing.",

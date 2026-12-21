@@ -73,6 +73,9 @@
                         <span class="prompt">>_</span> kevin.tchinda
                     </a>
                     <div class="header-right">
+                        <button class="shell-toggle" id="shellToggle" type="button"
+                            aria-label="Open shell workspace" aria-expanded="false"
+                            aria-controls="shellOverlay">&gt;_ shell</button>
                         <button class="lang-toggle" id="langToggle" type="button"
                             aria-label="Switch language">FR</button>
                         <button class="ai-toggle" id="aiToggle" type="button" aria-label="AI Assistant"
@@ -119,12 +122,22 @@
                     </h2>
                 </div>
 
-                <div class="filter-bar playables-filters" id="playablesFilters" hidden>
-                    <!-- Playable category filters injected when 2+ categories exist -->
+                <div class="playables-controls" id="playablesControls">
+                    <div class="filter-bar playables-filters" id="playablesFilters" hidden>
+                        <!-- Playable category filters injected when 2+ categories exist -->
+                    </div>
+                    <div class="playables-search-wrap">
+                        <span class="prompt">&gt;_</span>
+                        <input type="search" id="playablesSearch" class="playables-search" placeholder="filter playables..." aria-label="Filter playables" autocomplete="off">
+                    </div>
                 </div>
 
                 <div class="playables-grid" id="playablesGrid">
                     <!-- Playables will be injected by JavaScript -->
+                </div>
+
+                <div class="playables-more-wrap" id="playablesMoreWrap" hidden>
+                    <button type="button" class="dev-toggle-btn" id="playablesMoreBtn" aria-expanded="false">&gt;_ show all playables</button>
                 </div>
 
                 <div class="items-count playables-count" id="playablesCount">>_ loading playables...</div>
@@ -191,6 +204,48 @@
                     <input type="text" id="aiInput" placeholder="Type your question..." autocomplete="off">
                     <button id="aiSend" class="btn-primary-small">Send</button>
                 </div>
+            </div>
+        </div>
+        <!-- Split-Pane Shell Workspace Overlay (#shell) -->
+        <div id="shellOverlay" class="shell-overlay" role="dialog" aria-modal="true"
+            aria-label="Interactive shell workspace" hidden>
+            <div class="shell-topbar">
+                <div class="shell-title">
+                    <span class="prompt">&gt;_</span>
+                    <span id="shellTitle">kevin.tchinda / shell</span>
+                </div>
+                <div class="shell-quick-tabs" id="shellQuickTabs" role="tablist" aria-label="Shell inspector panes">
+                    <button type="button" class="shell-tab active" data-shell-cmd="projects">projects</button>
+                    <button type="button" class="shell-tab" data-shell-cmd="tech">tech</button>
+                    <button type="button" class="shell-tab" data-shell-cmd="about">about</button>
+                    <button type="button" class="shell-tab" data-shell-cmd="resume">resume</button>
+                    <button type="button" class="shell-tab" data-shell-cmd="playables">playables</button>
+                    <button type="button" class="shell-tab" data-shell-cmd="ai">ai</button>
+                </div>
+                <button type="button" class="shell-exit" id="shellExit" aria-label="Exit shell">
+                    <ion-icon name="close-outline" aria-hidden="true"></ion-icon>
+                    <span id="shellExitLabel">Exit</span>
+                </button>
+            </div>
+
+            <div class="shell-mobile-tabs" id="shellMobileTabs">
+                <button type="button" class="shell-mobile-tab active" data-mobile-pane="terminal"
+                    id="shellMobileTermBtn">Terminal</button>
+                <button type="button" class="shell-mobile-tab" data-mobile-pane="inspector"
+                    id="shellMobileInspBtn">Inspector</button>
+            </div>
+
+            <div class="shell-body" id="shellBody" data-mobile-pane="terminal">
+                <section class="shell-terminal" aria-label="Interactive terminal">
+                    <div class="shell-log" id="shellLog"></div>
+                    <form class="shell-prompt-form" id="shellPromptForm" autocomplete="off">
+                        <span class="prompt">&gt;_</span>
+                        <input type="text" id="shellInput" class="shell-input"
+                            placeholder="type a command... (Tab to complete)" aria-label="Shell command input"
+                            spellcheck="false">
+                    </form>
+                </section>
+                <section class="shell-inspector" id="shellInspector" aria-label="Live inspector pane"></section>
             </div>
         </div>
     </div>
