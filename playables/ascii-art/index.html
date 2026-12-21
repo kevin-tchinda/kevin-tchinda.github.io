@@ -1,0 +1,136 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+    <meta name="theme-color" content="#C45C3A">
+    <title>ASCII Art Studio | Kevin Tchinda</title>
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg">
+    <meta name="description" content="Convert images or live webcam video into crisp terminal ASCII and block art right in your browser.">
+    <meta property="og:title" content="ASCII Art Studio | Kevin Tchinda">
+    <meta property="og:description" content="Convert images or live webcam video into crisp terminal ASCII and block art right in your browser.">
+    <meta property="og:image" content="https://kevin-tchinda.github.io/assets/img/og-image.png">
+    <script data-goatcounter="https://kevin-tchinda.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,300;14..32,400;14..32,500;14..32,600;14..32,700&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <script type="module" src="https://unpkg.com/ionicons@7.1.0/dist/ionicons/ionicons.esm.js"></script>
+    <script nomodule src="https://unpkg.com/ionicons@7.1.0/dist/ionicons/ionicons.js"></script>
+    <link rel="stylesheet" href="../../css/styles.css">
+    <link rel="stylesheet" href="../common/playable-styles.css">
+    <style>
+        .tool-wrap { max-width: 900px; margin: 1.5rem auto 3rem; padding: 0 1.5rem; }
+        .tool-top { display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 0.75rem; margin-bottom: 1rem; padding-bottom: 0.75rem; border-bottom: 1px dashed var(--border); }
+        .tool-subtitle { color: var(--text-secondary); font-size: 12px; margin-bottom: 0.65rem; line-height: 1.5; }
+        .tech-note { display: flex; flex-wrap: wrap; align-items: center; gap: 0.35rem; margin-bottom: 1rem; font-family: 'JetBrains Mono', monospace; font-size: 10px; color: var(--text-muted); }
+        .tech-note .tech-badge { font-size: 10px; padding: 0.15rem 0.5rem; }
+        .controls-bar { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 0.65rem; background: var(--bg-surface); border: 1px solid var(--border); border-radius: 10px; padding: 0.75rem 0.9rem; margin-bottom: 1rem; }
+        .ctrl-group { display: flex; flex-wrap: wrap; align-items: center; gap: 0.5rem; }
+        .ctrl-btn { display: inline-flex; align-items: center; gap: 0.3rem; background: var(--accent-primary); color: var(--bg-primary); border: none; border-radius: 8px; padding: 0.42rem 0.8rem; font-family: 'JetBrains Mono', monospace; font-size: 10.5px; font-weight: 600; cursor: pointer; }
+        .ctrl-btn:hover { background: #A54A2C; }
+        .ctrl-btn.ghost { background: var(--bg-primary); border: 1px solid var(--border); color: var(--text-secondary); font-weight: 500; }
+        .ctrl-btn.ghost:hover { border-color: var(--accent-primary); color: var(--text-primary); }
+        .ctrl-btn.active { border-color: var(--accent-secondary); color: var(--accent-secondary); background: var(--hover-bg); }
+        .ctrl-select { background: var(--bg-primary); border: 1px solid var(--border); border-radius: 6px; color: var(--text-primary); padding: 0.35rem 0.5rem; font-family: 'JetBrains Mono', monospace; font-size: 10.5px; }
+        .inline-slider { display: inline-flex; align-items: center; gap: 0.4rem; font-family: 'JetBrains Mono', monospace; font-size: 10px; color: var(--text-secondary); }
+        .inline-slider input { width: 82px; accent-color: #C45C3A; }
+        .output-card { background: var(--bg-surface); border: 1px solid var(--border); border-radius: 12px; padding: 0.85rem; }
+        .ascii-screen { width: 100%; min-height: 360px; max-height: 62vh; overflow: auto; background: #141210; border: 1px solid var(--border); border-radius: 8px; padding: 0.75rem; font-family: 'JetBrains Mono', monospace; font-size: 8px; line-height: 1.0; letter-spacing: 0.04em; white-space: pre; color: var(--text-primary); text-align: center; }
+        .ascii-meta { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 0.5rem; margin-top: 0.65rem; font-family: 'JetBrains Mono', monospace; font-size: 10px; color: var(--text-muted); }
+        .file-label { position: relative; overflow: hidden; }
+        .file-label input { position: absolute; inset: 0; opacity: 0; cursor: pointer; }
+        .status-msg { font-size: 10px; color: var(--accent-secondary); }
+        @media (max-width: 700px) { .tool-wrap { padding: 0 1rem; } .ascii-screen { font-size: 5.5px; min-height: 260px; } }
+    </style>
+</head>
+
+<body>
+    <div class="playable-header">
+        <div class="container">
+            <a href="/" class="logo" style="text-decoration:none;"><span class="prompt">&gt;_</span> kevin.tchinda</a>
+            <a href="/" class="back-button"><ion-icon name="arrow-back-outline" aria-hidden="true"></ion-icon> Back</a>
+        </div>
+    </div>
+
+    <main class="tool-wrap">
+        <div class="tool-top">
+            <span class="command-text">&gt;_ playables / ascii-art</span>
+            <span class="playable-badge tool" style="margin:0;">TOOL</span>
+        </div>
+
+        <p class="tool-subtitle">
+            Drop any image or toggle your webcam to convert it <strong>live</strong> into terminal ASCII or block art. Copy the raw text or export a PNG; everything stays 100% inside your browser.
+        </p>
+
+        <div class="tech-note" aria-label="Tools powering this converter">
+            <span>&gt;_ built with:</span>
+            <span class="tech-badge">Canvas Pixel Sampling</span>
+            <span class="tech-badge">getUserMedia Webcam</span>
+            <span class="tech-badge">Luminance Mapping</span>
+            <span class="tech-badge">Zero Dependencies</span>
+        </div>
+
+        <div class="controls-bar">
+            <div class="ctrl-group">
+                <label class="ctrl-btn file-label">
+                    <ion-icon name="image-outline" aria-hidden="true"></ion-icon>
+                    Upload image
+                    <input type="file" id="imageInput" accept="image/*">
+                </label>
+                <button type="button" class="ctrl-btn ghost" id="camBtn">
+                    <ion-icon name="videocam-outline" aria-hidden="true"></ion-icon>
+                    <span>Webcam</span>
+                </button>
+                <button type="button" class="ctrl-btn ghost" id="sampleBtn">Demo graphic</button>
+            </div>
+            <div class="ctrl-group">
+                <button type="button" class="ctrl-btn ghost" id="copyBtn">Copy text</button>
+                <button type="button" class="ctrl-btn ghost" id="pngBtn">Export PNG</button>
+            </div>
+        </div>
+
+        <div class="controls-bar">
+            <div class="ctrl-group">
+                <label class="inline-slider">
+                    <span>Width</span>
+                    <input type="range" id="widthRange" min="36" max="120" step="2" value="76">
+                    <span id="widthVal">76</span>
+                </label>
+                <label class="inline-slider">
+                    <span>Contrast</span>
+                    <input type="range" id="contrastRange" min="60" max="180" step="5" value="115">
+                    <span id="contrastVal">1.15</span>
+                </label>
+            </div>
+            <div class="ctrl-group">
+                <select id="rampSelect" class="ctrl-select" aria-label="Character set">
+                    <option value="classic">Classic (@%#*+=-:.)</option>
+                    <option value="blocks">Blocks (█▓▒░ )</option>
+                    <option value="minimal">Minimal (#+-. )</option>
+                    <option value="binary">Binary (10. )</option>
+                </select>
+                <select id="colorSelect" class="ctrl-select" aria-label="Output tint">
+                    <option value="#F5F0E8">Cream</option>
+                    <option value="#C45C3A">Terracotta</option>
+                    <option value="#E6B85C">Gold</option>
+                    <option value="#6BCB8A">Terminal Green</option>
+                </select>
+                <button type="button" class="ctrl-btn ghost" id="invertBtn">Invert</button>
+            </div>
+        </div>
+
+        <div class="output-card">
+            <pre id="asciiOut" class="ascii-screen" aria-label="ASCII art output"></pre>
+            <div class="ascii-meta">
+                <span id="dimInfo">76 cols</span>
+                <span class="status-msg" id="statusMsg">Showing procedurally generated demo graphic; upload any photo or enable webcam.</span>
+            </div>
+        </div>
+    </main>
+
+    <video id="webcamVideo" playsinline muted style="display:none;"></video>
+    <canvas id="sampleCanvas" style="display:none;"></canvas>
+    <script src="ascii.js"></script>
+</body>
+
+</html>

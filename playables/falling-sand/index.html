@@ -1,0 +1,246 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+    <meta name="theme-color" content="#C45C3A">
+    <title>Falling-Sand Toy | Kevin Tchinda</title>
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg">
+    <meta name="description" content="Interactive cellular automata sandbox with sand, water, wood, fire, steam, acid, and stone.">
+    <meta property="og:title" content="Falling-Sand Toy | Kevin Tchinda">
+    <meta property="og:description" content="Interactive cellular automata sandbox with sand, water, wood, fire, steam, acid, and stone.">
+    <meta property="og:image" content="https://kevin-tchinda.github.io/assets/img/og-image.png">
+    <script data-goatcounter="https://kevin-tchinda.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,300;14..32,400;14..32,500;14..32,600;14..32,700&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <script type="module" src="https://unpkg.com/ionicons@7.1.0/dist/ionicons/ionicons.esm.js"></script>
+    <script nomodule src="https://unpkg.com/ionicons@7.1.0/dist/ionicons/ionicons.js"></script>
+    <link rel="stylesheet" href="../../css/styles.css">
+    <link rel="stylesheet" href="../common/playable-styles.css">
+    <style>
+        .sand-wrap {
+            max-width: 900px;
+            margin: 1.5rem auto 3rem;
+            padding: 0 1.5rem;
+        }
+
+        .sand-top {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            flex-wrap: wrap;
+            gap: 0.75rem;
+            margin-bottom: 1rem;
+            padding-bottom: 0.75rem;
+            border-bottom: 1px dashed var(--border);
+        }
+
+        .sand-subtitle {
+            color: var(--text-secondary);
+            font-size: 12px;
+            margin-bottom: 0.65rem;
+            line-height: 1.5;
+        }
+
+        .tech-note {
+            display: flex;
+            flex-wrap: wrap;
+            align-items: center;
+            gap: 0.35rem;
+            margin-bottom: 1rem;
+            font-family: 'JetBrains Mono', monospace;
+            font-size: 10px;
+            color: var(--text-muted);
+        }
+
+        .tech-note .tech-badge {
+            font-size: 10px;
+            padding: 0.15rem 0.5rem;
+        }
+
+        .palette-bar {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            flex-wrap: wrap;
+            gap: 0.6rem;
+            background-color: var(--bg-surface);
+            border: 1px solid var(--border);
+            border-radius: 10px;
+            padding: 0.7rem 0.9rem;
+            margin-bottom: 1rem;
+        }
+
+        .elem-group {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 0.4rem;
+        }
+
+        .elem-btn {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.35rem;
+            background: var(--bg-primary);
+            border: 1px solid var(--border);
+            border-radius: 8px;
+            padding: 0.38rem 0.7rem;
+            color: var(--text-secondary);
+            font-family: 'JetBrains Mono', monospace;
+            font-size: 10.5px;
+            cursor: pointer;
+            transition: all 0.15s ease;
+        }
+
+        .elem-btn:hover {
+            border-color: var(--accent-primary);
+            color: var(--text-primary);
+        }
+
+        .elem-btn.active {
+            border-color: var(--accent-secondary);
+            color: var(--text-primary);
+            background-color: var(--hover-bg);
+        }
+
+        .swatch {
+            width: 9px;
+            height: 9px;
+            border-radius: 2px;
+            display: inline-block;
+        }
+
+        .action-btn {
+            background: transparent;
+            border: 1px solid var(--border);
+            border-radius: 8px;
+            padding: 0.38rem 0.7rem;
+            color: var(--text-secondary);
+            font-family: 'JetBrains Mono', monospace;
+            font-size: 10.5px;
+            cursor: pointer;
+        }
+
+        .action-btn:hover {
+            border-color: var(--accent-primary);
+            color: var(--accent-primary);
+        }
+
+        .canvas-card {
+            background-color: var(--bg-surface);
+            border: 1px solid var(--border);
+            border-radius: 12px;
+            padding: 0.75rem;
+        }
+
+        .sand-canvas {
+            width: 100%;
+            aspect-ratio: 16 / 10;
+            display: block;
+            border-radius: 8px;
+            border: 1px solid var(--border);
+            background-color: #161412;
+            image-rendering: pixelated;
+            image-rendering: crisp-edges;
+            cursor: crosshair;
+            touch-action: none;
+        }
+
+        .canvas-meta {
+            margin-top: 0.6rem;
+            display: flex;
+            flex-wrap: wrap;
+            align-items: center;
+            justify-content: space-between;
+            gap: 0.5rem;
+            font-family: 'JetBrains Mono', monospace;
+            font-size: 10px;
+            color: var(--text-muted);
+        }
+
+        .inline-slider {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.45rem;
+            color: var(--text-secondary);
+        }
+
+        .inline-slider input {
+            width: 90px;
+            accent-color: #C45C3A;
+        }
+
+        @media (max-width: 700px) {
+            .sand-wrap {
+                padding: 0 1rem;
+            }
+        }
+    </style>
+</head>
+
+<body>
+    <div class="playable-header">
+        <div class="container">
+            <a href="/" class="logo" style="text-decoration:none;">
+                <span class="prompt">&gt;_</span> kevin.tchinda
+            </a>
+            <a href="/" class="back-button">
+                <ion-icon name="arrow-back-outline" aria-hidden="true"></ion-icon>
+                Back
+            </a>
+        </div>
+    </div>
+
+    <main class="sand-wrap">
+        <div class="sand-top">
+            <span class="command-text">&gt;_ playables / falling-sand</span>
+            <span class="playable-badge game" style="margin:0;">GAME</span>
+        </div>
+
+        <p class="sand-subtitle">
+            Paint elements and watch simple rules create chaos: <strong>wood</strong> catches <strong>fire</strong>; <strong>water</strong> extinguishes flames into <strong>steam</strong>; <strong>acid</strong> dissolves sand, wood, and stone.
+        </p>
+
+        <div class="tech-note" aria-label="Tools powering this simulation">
+            <span>&gt;_ built with:</span>
+            <span class="tech-badge">Cellular Automata</span>
+            <span class="tech-badge">Uint8Array Grid</span>
+            <span class="tech-badge">ImageData Pixel Buffer</span>
+            <span class="tech-badge">Zero Dependencies</span>
+        </div>
+
+        <div class="palette-bar">
+            <div class="elem-group" id="elementButtons">
+                <button type="button" class="elem-btn active" data-elem="1"><span class="swatch" style="background:#E6B85C;"></span>Sand</button>
+                <button type="button" class="elem-btn" data-elem="2"><span class="swatch" style="background:#4A90C4;"></span>Water</button>
+                <button type="button" class="elem-btn" data-elem="3"><span class="swatch" style="background:#7A5130;"></span>Wood</button>
+                <button type="button" class="elem-btn" data-elem="4"><span class="swatch" style="background:#F05A30;"></span>Fire</button>
+                <button type="button" class="elem-btn" data-elem="6"><span class="swatch" style="background:#74C957;"></span>Acid</button>
+                <button type="button" class="elem-btn" data-elem="7"><span class="swatch" style="background:#786E65;"></span>Stone</button>
+                <button type="button" class="elem-btn" data-elem="0"><span class="swatch" style="background:#1C1A17;border:1px solid #4A423C;"></span>Erase</button>
+            </div>
+            <div class="elem-group">
+                <button type="button" class="action-btn" id="seedSceneBtn">Load scene</button>
+                <button type="button" class="action-btn" id="pauseBtn">Pause</button>
+                <button type="button" class="action-btn" id="clearBtn">Clear</button>
+            </div>
+        </div>
+
+        <div class="canvas-card">
+            <canvas id="sandCanvas" class="sand-canvas" aria-label="Falling sand physics canvas"></canvas>
+            <div class="canvas-meta">
+                <label class="inline-slider">
+                    <span>Brush</span>
+                    <input type="range" id="brushRange" min="1" max="8" step="1" value="3">
+                    <span id="brushVal">3</span>
+                </label>
+                <span id="particleCount">0 particles</span>
+            </div>
+        </div>
+    </main>
+
+    <script src="sand.js"></script>
+</body>
+
+</html>

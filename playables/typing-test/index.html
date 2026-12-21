@@ -1,0 +1,112 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+    <meta name="theme-color" content="#C45C3A">
+    <title>Typing Speed Test | Kevin Tchinda</title>
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg">
+    <meta name="description" content="Bilingual and code-snippet typing speed test with live WPM, accuracy, missed-key tracker, and personal bests.">
+    <meta property="og:title" content="Typing Speed Test | Kevin Tchinda">
+    <meta property="og:description" content="Bilingual and code-snippet typing speed test with live WPM, accuracy, missed-key tracker, and personal bests.">
+    <meta property="og:image" content="https://kevin-tchinda.github.io/assets/img/og-image.png">
+    <script data-goatcounter="https://kevin-tchinda.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,300;14..32,400;14..32,500;14..32,600;14..32,700&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <script type="module" src="https://unpkg.com/ionicons@7.1.0/dist/ionicons/ionicons.esm.js"></script>
+    <script nomodule src="https://unpkg.com/ionicons@7.1.0/dist/ionicons/ionicons.js"></script>
+    <link rel="stylesheet" href="../../css/styles.css">
+    <link rel="stylesheet" href="../common/playable-styles.css">
+    <style>
+        .tool-wrap { max-width: 900px; margin: 1.5rem auto 3rem; padding: 0 1.5rem; }
+        .tool-top { display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 0.75rem; margin-bottom: 1rem; padding-bottom: 0.75rem; border-bottom: 1px dashed var(--border); }
+        .tool-subtitle { color: var(--text-secondary); font-size: 12px; margin-bottom: 0.65rem; line-height: 1.5; }
+        .tech-note { display: flex; flex-wrap: wrap; align-items: center; gap: 0.35rem; margin-bottom: 1rem; font-family: 'JetBrains Mono', monospace; font-size: 10px; color: var(--text-muted); }
+        .tech-note .tech-badge { font-size: 10px; padding: 0.15rem 0.5rem; }
+        .toolbar { display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 0.6rem; background: var(--bg-surface); border: 1px solid var(--border); border-radius: 10px; padding: 0.7rem 0.9rem; margin-bottom: 1rem; }
+        .btn-group { display: flex; flex-wrap: wrap; gap: 0.4rem; }
+        .mode-btn { background: var(--bg-primary); border: 1px solid var(--border); border-radius: 8px; padding: 0.38rem 0.72rem; color: var(--text-secondary); font-family: 'JetBrains Mono', monospace; font-size: 10.5px; cursor: pointer; }
+        .mode-btn:hover { border-color: var(--accent-primary); color: var(--text-primary); }
+        .mode-btn.active { border-color: var(--accent-secondary); color: var(--accent-secondary); background: var(--hover-bg); }
+        .stats-bar { display: grid; grid-template-columns: repeat(4, 1fr); gap: 0.5rem; margin-bottom: 1rem; }
+        .stat-box { background: var(--bg-surface); border: 1px solid var(--border); border-radius: 8px; padding: 0.55rem; text-align: center; }
+        .stat-val { font-family: 'JetBrains Mono', monospace; font-size: 18px; font-weight: 700; color: var(--text-primary); }
+        .stat-val.accent { color: var(--accent-secondary); }
+        .stat-lbl { font-family: 'JetBrains Mono', monospace; font-size: 9px; color: var(--text-muted); text-transform: uppercase; }
+        .prompt-card { background: var(--bg-surface); border: 1px solid var(--border); border-radius: 12px; padding: 1.25rem; cursor: text; }
+        .target-text { font-family: 'JetBrains Mono', monospace; font-size: 16px; line-height: 1.75; color: var(--text-muted); user-select: none; white-space: pre-wrap; word-break: break-word; margin-bottom: 1rem; }
+        .ch-ok { color: var(--text-primary); }
+        .ch-bad { color: #F64A4A; background: rgba(246, 74, 74, 0.16); border-radius: 2px; }
+        .ch-cur { border-left: 2px solid var(--accent-secondary); margin-left: -1px; padding-left: 1px; color: var(--accent-secondary); }
+        .type-input { width: 100%; background: var(--bg-primary); border: 1px solid var(--border); border-radius: 8px; padding: 0.65rem 0.85rem; color: var(--text-primary); font-family: 'JetBrains Mono', monospace; font-size: 13px; }
+        .type-input:focus { outline: none; border-color: var(--accent-primary); }
+        .result-bar { margin-top: 1rem; background: var(--bg-primary); border: 1px dashed var(--border); border-radius: 8px; padding: 0.8rem 1rem; font-family: 'JetBrains Mono', monospace; font-size: 11px; color: var(--text-secondary); display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 0.6rem; }
+        .miss-chips { display: flex; flex-wrap: wrap; gap: 0.35rem; align-items: center; }
+        .miss-chip { background: rgba(246, 74, 74, 0.16); color: #F68B8B; border: 1px solid rgba(246, 74, 74, 0.4); border-radius: 5px; padding: 0.12rem 0.42rem; font-size: 10px; }
+        @media (max-width: 700px) { .tool-wrap { padding: 0 1rem; } .stats-bar { grid-template-columns: repeat(2, 1fr); } .target-text { font-size: 13.5px; } }
+    </style>
+</head>
+
+<body>
+    <div class="playable-header">
+        <div class="container">
+            <a href="/" class="logo" style="text-decoration:none;"><span class="prompt">&gt;_</span> kevin.tchinda</a>
+            <a href="/" class="back-button"><ion-icon name="arrow-back-outline" aria-hidden="true"></ion-icon> Back</a>
+        </div>
+    </div>
+
+    <main class="tool-wrap">
+        <div class="tool-top">
+            <span class="command-text">&gt;_ playables / typing-test</span>
+            <span class="playable-badge tool" style="margin:0;">TOOL</span>
+        </div>
+
+        <p class="tool-subtitle">
+            Test your speed on real <strong>Python</strong>, <strong>JavaScript</strong>, <strong>SQL</strong>, <strong>English</strong>, or <strong>French</strong> snippets. Track live WPM, accuracy, missed keys, and your personal best saved locally.
+        </p>
+
+        <div class="tech-note" aria-label="Tools powering this test">
+            <span>&gt;_ built with:</span>
+            <span class="tech-badge">Live WPM &amp; Accuracy</span>
+            <span class="tech-badge">Keystroke Heatmap</span>
+            <span class="tech-badge">localStorage PB</span>
+            <span class="tech-badge">Zero Dependencies</span>
+        </div>
+
+        <div class="toolbar">
+            <div class="btn-group" id="modeButtons">
+                <button type="button" class="mode-btn active" data-mode="python">Python</button>
+                <button type="button" class="mode-btn" data-mode="js">JavaScript</button>
+                <button type="button" class="mode-btn" data-mode="sql">SQL</button>
+                <button type="button" class="mode-btn" data-mode="en">English</button>
+                <button type="button" class="mode-btn" data-mode="fr">Français</button>
+            </div>
+            <div class="btn-group">
+                <button type="button" class="mode-btn" id="nextBtn">New snippet</button>
+                <button type="button" class="mode-btn" id="restartBtn">Restart (Tab)</button>
+            </div>
+        </div>
+
+        <div class="stats-bar">
+            <div class="stat-box"><div class="stat-val accent" id="wpmVal">0</div><div class="stat-lbl">wpm</div></div>
+            <div class="stat-box"><div class="stat-val" id="accVal">100%</div><div class="stat-lbl">accuracy</div></div>
+            <div class="stat-box"><div class="stat-val" id="timeVal">0.0s</div><div class="stat-lbl">time</div></div>
+            <div class="stat-box"><div class="stat-val" id="pbVal">0</div><div class="stat-lbl">best wpm</div></div>
+        </div>
+
+        <div class="prompt-card" id="promptCard">
+            <div class="target-text" id="targetText" aria-label="Target text"></div>
+            <input type="text" id="typeInput" class="type-input" placeholder="Click here and start typing..." autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false">
+            <div class="result-bar" id="resultBar">
+                <span id="statusText">&gt;_ ready; timer starts on your first keystroke.</span>
+                <div class="miss-chips" id="missChips"></div>
+            </div>
+        </div>
+    </main>
+
+    <script src="../common/playable-utils.js"></script>
+    <script src="typing.js"></script>
+</body>
+
+</html>

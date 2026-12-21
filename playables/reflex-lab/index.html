@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+    <meta name="theme-color" content="#C45C3A">
+    <title>Reflex Lab | Kevin Tchinda</title>
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg">
+    <meta name="description" content="Five-round millisecond reaction-time test with false-start detection, bar chart, and local personal best.">
+    <meta property="og:title" content="Reflex Lab | Kevin Tchinda">
+    <meta property="og:description" content="Five-round millisecond reaction-time test with false-start detection, bar chart, and local personal best.">
+    <meta property="og:image" content="https://kevin-tchinda.github.io/assets/img/og-image.png">
+    <script data-goatcounter="https://kevin-tchinda.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,300;14..32,400;14..32,500;14..32,600;14..32,700&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <script type="module" src="https://unpkg.com/ionicons@7.1.0/dist/ionicons/ionicons.esm.js"></script>
+    <script nomodule src="https://unpkg.com/ionicons@7.1.0/dist/ionicons/ionicons.js"></script>
+    <link rel="stylesheet" href="../../css/styles.css">
+    <link rel="stylesheet" href="../common/playable-styles.css">
+    <style>
+        .tool-wrap { max-width: 900px; margin: 1.5rem auto 3rem; padding: 0 1.5rem; }
+        .tool-top { display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 0.75rem; margin-bottom: 1rem; padding-bottom: 0.75rem; border-bottom: 1px dashed var(--border); }
+        .tool-subtitle { color: var(--text-secondary); font-size: 12px; margin-bottom: 0.65rem; line-height: 1.5; }
+        .tech-note { display: flex; flex-wrap: wrap; align-items: center; gap: 0.35rem; margin-bottom: 1rem; font-family: 'JetBrains Mono', monospace; font-size: 10px; color: var(--text-muted); }
+        .tech-note .tech-badge { font-size: 10px; padding: 0.15rem 0.5rem; }
+        .stats-bar { display: grid; grid-template-columns: repeat(4, 1fr); gap: 0.5rem; margin-bottom: 1rem; }
+        .stat-box { background: var(--bg-surface); border: 1px solid var(--border); border-radius: 8px; padding: 0.55rem; text-align: center; }
+        .stat-val { font-family: 'JetBrains Mono', monospace; font-size: 16px; font-weight: 700; color: var(--text-primary); }
+        .stat-val.accent { color: var(--accent-secondary); }
+        .stat-lbl { font-family: 'JetBrains Mono', monospace; font-size: 9px; color: var(--text-muted); text-transform: uppercase; }
+        .reflex-pad { width: 100%; min-height: 290px; border-radius: 14px; border: 1px solid var(--border); background: var(--bg-surface); display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 0.55rem; cursor: pointer; user-select: none; padding: 1.5rem; text-align: center; transition: background-color 0.12s ease, border-color 0.12s ease; }
+        .reflex-pad.waiting { background: #3D241C; border-color: var(--accent-primary); }
+        .reflex-pad.ready { background: #214533; border-color: #6BCB8A; }
+        .reflex-pad.too-soon { background: #4A1E1E; border-color: var(--accent-danger); }
+        .pad-main { font-family: 'JetBrains Mono', monospace; font-size: 28px; font-weight: 700; color: var(--text-primary); }
+        .pad-sub { font-size: 12px; color: var(--text-secondary); }
+        .chart-card { margin-top: 1rem; background: var(--bg-surface); border: 1px solid var(--border); border-radius: 12px; padding: 1rem; }
+        .chart-header { display: flex; justify-content: space-between; align-items: center; margin-bottom: 0.75rem; font-family: 'JetBrains Mono', monospace; font-size: 11px; color: var(--accent-secondary); }
+        .rounds-grid { display: grid; grid-template-columns: repeat(5, 1fr); gap: 0.55rem; align-items: end; height: 120px; }
+        .round-col { display: flex; flex-direction: column; align-items: center; justify-content: flex-end; gap: 0.3rem; height: 100%; }
+        .round-bar { width: 100%; max-width: 56px; border-radius: 6px 6px 2px 2px; background: var(--bg-primary); border: 1px solid var(--border); min-height: 8px; transition: height 0.2s ease, background-color 0.2s ease; }
+        .round-bar.filled { background: var(--accent-primary); border-color: var(--accent-secondary); }
+        .round-ms { font-family: 'JetBrains Mono', monospace; font-size: 10px; color: var(--text-primary); }
+        .round-lbl { font-family: 'JetBrains Mono', monospace; font-size: 9px; color: var(--text-muted); }
+        .reset-btn { background: transparent; border: 1px solid var(--border); border-radius: 6px; padding: 0.28rem 0.65rem; color: var(--text-secondary); font-family: 'JetBrains Mono', monospace; font-size: 10px; cursor: pointer; }
+        .reset-btn:hover { border-color: var(--accent-primary); color: var(--accent-primary); }
+        @media (max-width: 700px) { .tool-wrap { padding: 0 1rem; } .stats-bar { grid-template-columns: repeat(2, 1fr); } .pad-main { font-size: 22px; } }
+    </style>
+</head>
+
+<body>
+    <div class="playable-header">
+        <div class="container">
+            <a href="/" class="logo" style="text-decoration:none;"><span class="prompt">&gt;_</span> kevin.tchinda</a>
+            <a href="/" class="back-button"><ion-icon name="arrow-back-outline" aria-hidden="true"></ion-icon> Back</a>
+        </div>
+    </div>
+
+    <main class="tool-wrap">
+        <div class="tool-top">
+            <span class="command-text">&gt;_ playables / reflex-lab</span>
+            <span class="playable-badge tool" style="margin:0;">TOOL</span>
+        </div>
+
+        <p class="tool-subtitle">
+            Wait for the pad to flip <strong>green</strong>, then click (or hit <strong>Space</strong>) as fast as you can. Five rounds measure your average millisecond reaction time; false starts trigger a buzzer.
+        </p>
+
+        <div class="tech-note" aria-label="Tools powering this test">
+            <span>&gt;_ built with:</span>
+            <span class="tech-badge">performance.now()</span>
+            <span class="tech-badge">Web Audio Buzzer</span>
+            <span class="tech-badge">localStorage PB</span>
+            <span class="tech-badge">Zero Dependencies</span>
+        </div>
+
+        <div class="stats-bar">
+            <div class="stat-box"><div class="stat-val" id="roundVal">0 / 5</div><div class="stat-lbl">round</div></div>
+            <div class="stat-box"><div class="stat-val accent" id="lastVal">n/a</div><div class="stat-lbl">last ms</div></div>
+            <div class="stat-box"><div class="stat-val" id="avgVal">n/a</div><div class="stat-lbl">avg ms</div></div>
+            <div class="stat-box"><div class="stat-val" id="bestVal">n/a</div><div class="stat-lbl">best avg</div></div>
+        </div>
+
+        <button type="button" class="reflex-pad" id="reflexPad" aria-live="polite">
+            <span class="pad-main" id="padMain">&gt;_ Click or press Space</span>
+            <span class="pad-sub" id="padSub">Start a 5-round reflex test</span>
+        </button>
+
+        <div class="chart-card">
+            <div class="chart-header">
+                <span id="ratingText">&gt;_ round history</span>
+                <button type="button" class="reset-btn" id="resetBtn">Reset session</button>
+            </div>
+            <div class="rounds-grid" id="roundsGrid"></div>
+        </div>
+    </main>
+
+    <script src="reflex.js"></script>
+</body>
+
+</html>

@@ -1,0 +1,121 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+    <meta name="theme-color" content="#C45C3A">
+    <title>Decision Wheel | Kevin Tchinda</title>
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg">
+    <meta name="description" content="Weighted spinning decision wheel with tick audio, confetti bursts, and elimination mode.">
+    <meta property="og:title" content="Decision Wheel | Kevin Tchinda">
+    <meta property="og:description" content="Weighted spinning decision wheel with tick audio, confetti bursts, and elimination mode.">
+    <meta property="og:image" content="https://kevin-tchinda.github.io/assets/img/og-image.png">
+    <script data-goatcounter="https://kevin-tchinda.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,300;14..32,400;14..32,500;14..32,600;14..32,700&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <script type="module" src="https://unpkg.com/ionicons@7.1.0/dist/ionicons/ionicons.esm.js"></script>
+    <script nomodule src="https://unpkg.com/ionicons@7.1.0/dist/ionicons/ionicons.js"></script>
+    <link rel="stylesheet" href="../../css/styles.css">
+    <link rel="stylesheet" href="../common/playable-styles.css">
+    <style>
+        .tool-wrap { max-width: 900px; margin: 1.5rem auto 3rem; padding: 0 1.5rem; }
+        .tool-top { display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 0.75rem; margin-bottom: 1rem; padding-bottom: 0.75rem; border-bottom: 1px dashed var(--border); }
+        .tool-subtitle { color: var(--text-secondary); font-size: 12px; margin-bottom: 0.65rem; line-height: 1.5; }
+        .tech-note { display: flex; flex-wrap: wrap; align-items: center; gap: 0.35rem; margin-bottom: 1rem; font-family: 'JetBrains Mono', monospace; font-size: 10px; color: var(--text-muted); }
+        .tech-note .tech-badge { font-size: 10px; padding: 0.15rem 0.5rem; }
+        .wheel-grid { display: grid; grid-template-columns: 1fr 300px; gap: 1rem; align-items: start; }
+        .wheel-card { background: var(--bg-surface); border: 1px solid var(--border); border-radius: 12px; padding: 1rem; display: flex; flex-direction: column; align-items: center; gap: 0.85rem; }
+        .wheel-canvas { width: 100%; max-width: 440px; aspect-ratio: 1 / 1; display: block; cursor: pointer; }
+        .spin-btn { display: inline-flex; align-items: center; gap: 0.4rem; background: var(--accent-primary); color: var(--bg-primary); border: none; border-radius: 8px; padding: 0.55rem 1.4rem; font-family: 'JetBrains Mono', monospace; font-size: 12px; font-weight: 700; cursor: pointer; }
+        .spin-btn:hover:not(:disabled) { background: #A54A2C; }
+        .spin-btn:disabled { opacity: 0.55; cursor: not-allowed; }
+        .winner-banner { width: 100%; text-align: center; background: var(--bg-primary); border: 1px dashed var(--border); border-radius: 8px; padding: 0.65rem 0.9rem; font-family: 'JetBrains Mono', monospace; font-size: 12px; color: var(--accent-secondary); }
+        .side-card { background: var(--bg-surface); border: 1px solid var(--border); border-radius: 12px; padding: 1rem; display: flex; flex-direction: column; gap: 0.75rem; }
+        .panel-heading { font-family: 'JetBrains Mono', monospace; font-size: 11px; color: var(--accent-secondary); }
+        .add-row { display: grid; grid-template-columns: 1fr 56px auto; gap: 0.4rem; }
+        .wheel-input { background: var(--bg-primary); border: 1px solid var(--border); border-radius: 6px; padding: 0.42rem 0.55rem; color: var(--text-primary); font-family: 'Inter', sans-serif; font-size: 11px; }
+        .wheel-input:focus { outline: none; border-color: var(--accent-primary); }
+        .mini-btn { background: var(--bg-primary); border: 1px solid var(--border); border-radius: 6px; padding: 0.35rem 0.6rem; color: var(--text-secondary); font-family: 'JetBrains Mono', monospace; font-size: 10px; cursor: pointer; }
+        .mini-btn:hover { border-color: var(--accent-primary); color: var(--text-primary); }
+        .mini-btn.active { border-color: var(--accent-secondary); color: var(--accent-secondary); background: var(--hover-bg); }
+        .items-list { list-style: none; display: flex; flex-direction: column; gap: 0.35rem; max-height: 260px; overflow-y: auto; }
+        .wheel-item { display: flex; align-items: center; justify-content: space-between; gap: 0.4rem; background: var(--bg-primary); border: 1px solid var(--border); border-radius: 6px; padding: 0.35rem 0.55rem; font-size: 11px; color: var(--text-primary); }
+        .wheel-item-left { display: flex; align-items: center; gap: 0.4rem; min-width: 0; }
+        .wheel-item-label { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+        .swatch { width: 8px; height: 8px; border-radius: 50%; flex-shrink: 0; }
+        .wheel-weight { font-family: 'JetBrains Mono', monospace; font-size: 10px; color: var(--text-muted); flex-shrink: 0; }
+        .del-btn { background: none; border: none; color: var(--text-muted); cursor: pointer; font-size: 13px; padding: 0 0.2rem; }
+        .del-btn:hover { color: var(--accent-danger); }
+        .toggle-row { display: flex; flex-wrap: wrap; gap: 0.4rem; align-items: center; justify-content: space-between; font-size: 10.5px; color: var(--text-secondary); }
+        @media (max-width: 820px) { .tool-wrap { padding: 0 1rem; } .wheel-grid { grid-template-columns: 1fr; } }
+    </style>
+</head>
+
+<body>
+    <div class="playable-header">
+        <div class="container">
+            <a href="/" class="logo" style="text-decoration:none;"><span class="prompt">&gt;_</span> kevin.tchinda</a>
+            <a href="/" class="back-button"><ion-icon name="arrow-back-outline" aria-hidden="true"></ion-icon> Back</a>
+        </div>
+    </div>
+
+    <main class="tool-wrap">
+        <div class="tool-top">
+            <span class="command-text">&gt;_ playables / decision-wheel</span>
+            <span class="playable-badge tool" style="margin:0;">TOOL</span>
+        </div>
+
+        <p class="tool-subtitle">
+            Add choices with optional weights and spin a physics wheel with peg tick audio and confetti. Flip on <strong>Elimination mode</strong> to knock winners out one by one until a champion remains.
+        </p>
+
+        <div class="tech-note" aria-label="Tools powering this wheel">
+            <span>&gt;_ built with:</span>
+            <span class="tech-badge">Canvas Physics Wheel</span>
+            <span class="tech-badge">Weighted Sampling</span>
+            <span class="tech-badge">Web Audio Tick</span>
+            <span class="tech-badge">Zero Dependencies</span>
+        </div>
+
+        <div class="wheel-grid">
+            <div class="wheel-card">
+                <canvas id="wheelCanvas" class="wheel-canvas" aria-label="Weighted decision wheel canvas"></canvas>
+                <button type="button" class="spin-btn" id="spinBtn">
+                    <ion-icon name="sync-outline" aria-hidden="true"></ion-icon>
+                    Spin wheel
+                </button>
+                <div class="winner-banner" id="winnerBanner">&gt;_ ready; add options or hit Spin!</div>
+            </div>
+
+            <div class="side-card">
+                <div class="panel-heading">&gt;_ options (label + weight)</div>
+                <form class="add-row" id="addItemForm" autocomplete="off">
+                    <input type="text" id="itemLabel" class="wheel-input" placeholder="e.g. Ramen" maxlength="28">
+                    <input type="number" id="itemWeight" class="wheel-input" min="1" max="20" value="1" title="Weight">
+                    <button type="submit" class="mini-btn">Add</button>
+                </form>
+
+                <div class="toggle-row">
+                    <button type="button" class="mini-btn" id="elimToggle">Elimination: off</button>
+                    <button type="button" class="mini-btn" id="soundToggle">Sound: on</button>
+                </div>
+
+                <div class="toggle-row">
+                    <span>Presets:</span>
+                    <div style="display:flex;gap:0.3rem;flex-wrap:wrap;">
+                        <button type="button" class="mini-btn" data-preset="dinner">Dinner</button>
+                        <button type="button" class="mini-btn" data-preset="break">Break</button>
+                        <button type="button" class="mini-btn" data-preset="coin">Coin</button>
+                    </div>
+                </div>
+
+                <ul class="items-list" id="itemsList"></ul>
+            </div>
+        </div>
+    </main>
+
+    <script src="wheel.js"></script>
+</body>
+
+</html>

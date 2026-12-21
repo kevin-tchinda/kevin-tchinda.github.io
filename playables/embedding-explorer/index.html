@@ -1,0 +1,509 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+    <meta name="theme-color" content="#C45C3A">
+    <title>Embedding Explorer | Kevin Tchinda</title>
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg">
+    <meta name="description" content="Explore semantic embeddings, 2D PCA maps, and cosine similarity right in your browser using Transformers.js.">
+    <meta property="og:title" content="Embedding Explorer | Kevin Tchinda">
+    <meta property="og:description" content="Explore semantic embeddings, 2D PCA maps, and cosine similarity right in your browser using Transformers.js.">
+    <meta property="og:image" content="https://kevin-tchinda.github.io/assets/img/og-image.png">
+    <script data-goatcounter="https://kevin-tchinda.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,300;14..32,400;14..32,500;14..32,600;14..32,700&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <script type="module" src="https://unpkg.com/ionicons@7.1.0/dist/ionicons/ionicons.esm.js"></script>
+    <script nomodule src="https://unpkg.com/ionicons@7.1.0/dist/ionicons/ionicons.js"></script>
+    <link rel="stylesheet" href="../../css/styles.css">
+    <link rel="stylesheet" href="../common/playable-styles.css">
+    <style>
+        .explorer-wrap {
+            max-width: 900px;
+            margin: 1.5rem auto 3rem;
+            padding: 0 1.5rem;
+        }
+
+        .explorer-top {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            flex-wrap: wrap;
+            gap: 0.75rem;
+            margin-bottom: 1rem;
+            padding-bottom: 0.75rem;
+            border-bottom: 1px dashed var(--border);
+        }
+
+        .explorer-subtitle {
+            color: var(--text-secondary);
+            font-size: 12px;
+            margin-bottom: 0.65rem;
+            line-height: 1.5;
+        }
+
+        .explorer-tech-note {
+            display: flex;
+            flex-wrap: wrap;
+            align-items: center;
+            gap: 0.35rem;
+            margin-bottom: 1rem;
+            font-family: 'JetBrains Mono', monospace;
+            font-size: 10px;
+            color: var(--text-muted);
+        }
+
+        .explorer-tech-note .tech-badge {
+            font-size: 10px;
+            padding: 0.15rem 0.5rem;
+        }
+
+        .model-bar {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            flex-wrap: wrap;
+            gap: 0.75rem;
+            background-color: var(--bg-surface);
+            border: 1px solid var(--border);
+            border-radius: 10px;
+            padding: 0.75rem 1rem;
+            margin-bottom: 1rem;
+        }
+
+        .model-status {
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+            font-family: 'JetBrains Mono', monospace;
+            font-size: 11px;
+            color: var(--text-secondary);
+        }
+
+        .status-dot {
+            width: 8px;
+            height: 8px;
+            border-radius: 50%;
+            background-color: var(--accent-secondary);
+            flex-shrink: 0;
+        }
+
+        .status-dot.ready {
+            background-color: #6BCB8A;
+        }
+
+        .status-dot.loading {
+            background-color: var(--accent-primary);
+            animation: pulseDot 1s ease-in-out infinite;
+        }
+
+        .status-dot.error {
+            background-color: var(--accent-danger);
+        }
+
+        @keyframes pulseDot {
+            0%, 100% { opacity: 0.35; }
+            50% { opacity: 1; }
+        }
+
+        .load-model-btn {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.4rem;
+            background-color: var(--accent-primary);
+            color: var(--bg-primary);
+            border: none;
+            border-radius: 8px;
+            padding: 0.45rem 0.9rem;
+            font-family: 'JetBrains Mono', monospace;
+            font-size: 11px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: background-color 0.2s ease;
+        }
+
+        .load-model-btn:hover:not(:disabled) {
+            background-color: #A54A2C;
+        }
+
+        .load-model-btn:disabled {
+            opacity: 0.55;
+            cursor: not-allowed;
+        }
+
+        .progress-track {
+            width: 100%;
+            height: 5px;
+            background-color: var(--bg-primary);
+            border-radius: 999px;
+            overflow: hidden;
+            margin-top: 0.35rem;
+        }
+
+        .progress-fill {
+            height: 100%;
+            width: 0%;
+            background-color: var(--accent-secondary);
+            transition: width 0.2s ease;
+        }
+
+        .explorer-grid {
+            display: grid;
+            grid-template-columns: 1fr 290px;
+            gap: 1rem;
+        }
+
+        .map-card {
+            background-color: var(--bg-surface);
+            border: 1px solid var(--border);
+            border-radius: 12px;
+            padding: 0.85rem;
+            display: flex;
+            flex-direction: column;
+            gap: 0.65rem;
+        }
+
+        .map-canvas {
+            width: 100%;
+            height: 430px;
+            display: block;
+            background-color: var(--bg-primary);
+            border: 1px solid var(--border);
+            border-radius: 8px;
+            cursor: crosshair;
+        }
+
+        .map-legend {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 0.75rem;
+            align-items: center;
+            justify-content: space-between;
+            font-family: 'JetBrains Mono', monospace;
+            font-size: 10px;
+            color: var(--text-muted);
+        }
+
+        .legend-clusters {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 0.65rem;
+        }
+
+        .legend-dot-item {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.3rem;
+        }
+
+        .legend-swatch {
+            width: 8px;
+            height: 8px;
+            border-radius: 50%;
+            display: inline-block;
+        }
+
+        .side-stack {
+            display: flex;
+            flex-direction: column;
+            gap: 1rem;
+        }
+
+        .panel-card {
+            background-color: var(--bg-surface);
+            border: 1px solid var(--border);
+            border-radius: 12px;
+            padding: 1rem;
+        }
+
+        .panel-heading {
+            font-family: 'JetBrains Mono', monospace;
+            font-size: 11px;
+            color: var(--accent-secondary);
+            margin-bottom: 0.6rem;
+        }
+
+        .add-form {
+            display: flex;
+            flex-direction: column;
+            gap: 0.5rem;
+        }
+
+        .add-input,
+        .compare-select {
+            width: 100%;
+            background-color: var(--bg-primary);
+            border: 1px solid var(--border);
+            border-radius: 8px;
+            padding: 0.5rem 0.65rem;
+            color: var(--text-primary);
+            font-family: 'Inter', sans-serif;
+            font-size: 11.5px;
+        }
+
+        .add-input:focus,
+        .compare-select:focus {
+            outline: none;
+            border-color: var(--accent-primary);
+        }
+
+        .btn-row {
+            display: flex;
+            gap: 0.45rem;
+        }
+
+        .secondary-btn {
+            background: transparent;
+            border: 1px solid var(--border);
+            border-radius: 8px;
+            padding: 0.45rem 0.7rem;
+            color: var(--text-secondary);
+            font-family: 'JetBrains Mono', monospace;
+            font-size: 10.5px;
+            cursor: pointer;
+            transition: all 0.2s ease;
+        }
+
+        .secondary-btn:hover {
+            border-color: var(--accent-primary);
+            color: var(--accent-primary);
+        }
+
+        .hint-note {
+            font-size: 10px;
+            color: var(--text-muted);
+            line-height: 1.4;
+        }
+
+        .selected-phrase {
+            font-size: 12px;
+            font-weight: 600;
+            color: var(--text-primary);
+            margin-bottom: 0.2rem;
+        }
+
+        .selected-meta {
+            font-family: 'JetBrains Mono', monospace;
+            font-size: 10px;
+            color: var(--text-muted);
+            margin-bottom: 0.65rem;
+        }
+
+        .neighbors-list {
+            list-style: none;
+            display: flex;
+            flex-direction: column;
+            gap: 0.45rem;
+        }
+
+        .neighbor-item {
+            display: flex;
+            flex-direction: column;
+            gap: 0.2rem;
+            cursor: pointer;
+            padding: 0.3rem 0.4rem;
+            border-radius: 6px;
+            transition: background-color 0.15s ease;
+        }
+
+        .neighbor-item:hover {
+            background-color: var(--bg-primary);
+        }
+
+        .neighbor-row {
+            display: flex;
+            justify-content: space-between;
+            gap: 0.5rem;
+            font-size: 11px;
+            color: var(--text-secondary);
+        }
+
+        .neighbor-score {
+            font-family: 'JetBrains Mono', monospace;
+            color: var(--accent-secondary);
+            font-size: 10px;
+            flex-shrink: 0;
+        }
+
+        .sim-bar-track {
+            width: 100%;
+            height: 4px;
+            background-color: var(--bg-primary);
+            border-radius: 999px;
+            overflow: hidden;
+        }
+
+        .sim-bar-fill {
+            height: 100%;
+            background-color: var(--accent-primary);
+            border-radius: 999px;
+        }
+
+        .compare-card {
+            margin-top: 1rem;
+            background-color: var(--bg-surface);
+            border: 1px solid var(--border);
+            border-radius: 12px;
+            padding: 1rem;
+        }
+
+        .compare-grid {
+            display: grid;
+            grid-template-columns: 1fr auto 1fr;
+            gap: 0.75rem;
+            align-items: center;
+        }
+
+        .compare-score-box {
+            text-align: center;
+            padding: 0.35rem 0.85rem;
+            background-color: var(--bg-primary);
+            border: 1px solid var(--border);
+            border-radius: 8px;
+            min-width: 96px;
+        }
+
+        .compare-score-num {
+            font-family: 'JetBrains Mono', monospace;
+            font-size: 16px;
+            font-weight: 700;
+            color: var(--accent-secondary);
+        }
+
+        .compare-score-lbl {
+            font-family: 'JetBrains Mono', monospace;
+            font-size: 9px;
+            color: var(--text-muted);
+            text-transform: uppercase;
+        }
+
+        @media (prefers-reduced-motion: reduce) {
+            .status-dot.loading {
+                animation: none;
+            }
+        }
+
+        @media (max-width: 820px) {
+            .explorer-wrap {
+                padding: 0 1rem;
+            }
+
+            .explorer-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .map-canvas {
+                height: 330px;
+            }
+
+            .compare-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+
+<body>
+    <div class="playable-header">
+        <div class="container">
+            <a href="/" class="logo" style="text-decoration:none;">
+                <span class="prompt">&gt;_</span> kevin.tchinda
+            </a>
+            <a href="/" class="back-button">
+                <ion-icon name="arrow-back-outline" aria-hidden="true"></ion-icon>
+                Back
+            </a>
+        </div>
+    </div>
+
+    <main class="explorer-wrap">
+        <div class="explorer-top">
+            <span class="command-text">&gt;_ playables / embedding-explorer</span>
+            <span class="playable-badge ml" style="margin:0;">ML</span>
+        </div>
+
+        <p class="explorer-subtitle">
+            See how meaning turns into geometry. Click any concept on the 2D PCA map to inspect its nearest neighbors and cosine similarity; then load the real <strong>all-MiniLM-L6-v2</strong> model right in your browser (no server; no API key) to embed any sentence live.
+        </p>
+
+        <div class="explorer-tech-note" aria-label="Tools powering this visualization">
+            <span>&gt;_ built with:</span>
+            <span class="tech-badge">Transformers.js</span>
+            <span class="tech-badge">all-MiniLM-L6-v2 (q8)</span>
+            <span class="tech-badge">Web Worker + WASM</span>
+            <span class="tech-badge">PCA (pure JS)</span>
+            <span class="tech-badge">Cosine Similarity</span>
+            <span class="tech-badge">HTML5 Canvas</span>
+        </div>
+
+        <div class="model-bar">
+            <div style="flex:1; min-width:220px;">
+                <div class="model-status">
+                    <span class="status-dot" id="modelDot" aria-hidden="true"></span>
+                    <span id="modelStatusText">Precomputed demo map; instant start</span>
+                </div>
+                <div class="progress-track" id="progressTrack" hidden>
+                    <div class="progress-fill" id="progressFill"></div>
+                </div>
+            </div>
+            <button type="button" class="load-model-btn" id="loadModelBtn">
+                <ion-icon name="flash-outline" aria-hidden="true"></ion-icon>
+                Load live model (~23 MB; cached once)
+            </button>
+        </div>
+
+        <div class="explorer-grid">
+            <div class="map-card">
+                <canvas id="embeddingCanvas" class="map-canvas" aria-label="2D PCA embedding similarity map"></canvas>
+                <div class="map-legend">
+                    <div class="legend-clusters">
+                        <span class="legend-dot-item"><span class="legend-swatch" style="background:#C45C3A;"></span>AI &amp; ML</span>
+                        <span class="legend-dot-item"><span class="legend-swatch" style="background:#E6B85C;"></span>Security &amp; Infra</span>
+                        <span class="legend-dot-item"><span class="legend-swatch" style="background:#6BCB8A;"></span>Ottawa &amp; Life</span>
+                        <span class="legend-dot-item"><span class="legend-swatch" style="background:#6BA5CB;"></span>Food &amp; Kitchen</span>
+                        <span class="legend-dot-item"><span class="legend-swatch" style="background:#F5F0E8;"></span>Custom</span>
+                    </div>
+                    <span id="dimBadge">Demo 12D → PCA 2D</span>
+                </div>
+            </div>
+
+            <div class="side-stack">
+                <div class="panel-card">
+                    <div class="panel-heading">&gt;_ add phrase</div>
+                    <form class="add-form" id="addPhraseForm" autocomplete="off">
+                        <input type="text" id="phraseInput" class="add-input" placeholder="Type any English or French phrase..." maxlength="120">
+                        <div class="btn-row">
+                            <button type="submit" class="load-model-btn" id="embedBtn" style="flex:1; justify-content:center;">Embed &amp; plot</button>
+                            <button type="button" class="secondary-btn" id="resetBtn">Reset</button>
+                        </div>
+                        <p class="hint-note" id="addHint">Submitting a phrase automatically loads the live MiniLM model (~23 MB; cached once) if not loaded yet.</p>
+                    </form>
+                </div>
+
+                <div class="panel-card">
+                    <div class="panel-heading">&gt;_ nearest neighbors</div>
+                    <div class="selected-phrase" id="selectedPhrase">Click a dot on the map</div>
+                    <div class="selected-meta" id="selectedMeta">cosine similarity in full vector space</div>
+                    <ul class="neighbors-list" id="neighborsList"></ul>
+                </div>
+            </div>
+        </div>
+
+        <section class="compare-card" aria-label="Pairwise cosine similarity comparator">
+            <div class="panel-heading">&gt;_ compare pair</div>
+            <div class="compare-grid">
+                <select id="compareA" class="compare-select" aria-label="First phrase"></select>
+                <div class="compare-score-box">
+                    <div class="compare-score-num" id="compareScore">0.00</div>
+                    <div class="compare-score-lbl">cosine</div>
+                </div>
+                <select id="compareB" class="compare-select" aria-label="Second phrase"></select>
+            </div>
+        </section>
+    </main>
+
+    <script src="explorer.js"></script>
+</body>
+
+</html>

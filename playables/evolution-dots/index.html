@@ -1,0 +1,296 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+    <meta name="theme-color" content="#C45C3A">
+    <title>Evolution Dots | Kevin Tchinda</title>
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg">
+    <meta name="description" content="Watch a population of tiny dots evolve smarter paths around walls you draw using a genetic algorithm.">
+    <meta property="og:title" content="Evolution Dots | Kevin Tchinda">
+    <meta property="og:description" content="Watch a population of tiny dots evolve smarter paths around walls you draw using a genetic algorithm.">
+    <meta property="og:image" content="https://kevin-tchinda.github.io/assets/img/og-image.png">
+    <script data-goatcounter="https://kevin-tchinda.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,300;14..32,400;14..32,500;14..32,600;14..32,700&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <script type="module" src="https://unpkg.com/ionicons@7.1.0/dist/ionicons/ionicons.esm.js"></script>
+    <script nomodule src="https://unpkg.com/ionicons@7.1.0/dist/ionicons/ionicons.js"></script>
+    <link rel="stylesheet" href="../../css/styles.css">
+    <link rel="stylesheet" href="../common/playable-styles.css">
+    <style>
+        .evo-wrap {
+            max-width: 900px;
+            margin: 1.5rem auto 3rem;
+            padding: 0 1.5rem;
+        }
+
+        .evo-top {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            flex-wrap: wrap;
+            gap: 0.75rem;
+            margin-bottom: 1rem;
+            padding-bottom: 0.75rem;
+            border-bottom: 1px dashed var(--border);
+        }
+
+        .evo-subtitle {
+            color: var(--text-secondary);
+            font-size: 12px;
+            margin-bottom: 0.65rem;
+            line-height: 1.5;
+        }
+
+        .tech-note {
+            display: flex;
+            flex-wrap: wrap;
+            align-items: center;
+            gap: 0.35rem;
+            margin-bottom: 1rem;
+            font-family: 'JetBrains Mono', monospace;
+            font-size: 10px;
+            color: var(--text-muted);
+        }
+
+        .tech-note .tech-badge {
+            font-size: 10px;
+            padding: 0.15rem 0.5rem;
+        }
+
+        .toolbar {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            flex-wrap: wrap;
+            gap: 0.6rem;
+            background-color: var(--bg-surface);
+            border: 1px solid var(--border);
+            border-radius: 10px;
+            padding: 0.7rem 0.9rem;
+            margin-bottom: 1rem;
+        }
+
+        .btn-group {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 0.4rem;
+            align-items: center;
+        }
+
+        .evo-btn {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.3rem;
+            background-color: var(--accent-primary);
+            color: var(--bg-primary);
+            border: none;
+            border-radius: 8px;
+            padding: 0.42rem 0.85rem;
+            font-family: 'JetBrains Mono', monospace;
+            font-size: 11px;
+            font-weight: 600;
+            cursor: pointer;
+        }
+
+        .evo-btn:hover {
+            background-color: #A54A2C;
+        }
+
+        .evo-btn.ghost {
+            background: transparent;
+            border: 1px solid var(--border);
+            color: var(--text-secondary);
+            font-weight: 500;
+        }
+
+        .evo-btn.ghost:hover {
+            border-color: var(--accent-primary);
+            color: var(--accent-primary);
+            background: transparent;
+        }
+
+        .evo-btn.active {
+            border-color: var(--accent-secondary);
+            color: var(--accent-secondary);
+            background-color: var(--bg-primary);
+        }
+
+        .stats-bar {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 0.5rem;
+            margin-bottom: 0.85rem;
+        }
+
+        .stat-box {
+            background-color: var(--bg-surface);
+            border: 1px solid var(--border);
+            border-radius: 8px;
+            padding: 0.5rem;
+            text-align: center;
+        }
+
+        .stat-val {
+            font-family: 'JetBrains Mono', monospace;
+            font-size: 14px;
+            font-weight: 700;
+            color: var(--text-primary);
+        }
+
+        .stat-lbl {
+            font-family: 'JetBrains Mono', monospace;
+            font-size: 9px;
+            color: var(--text-muted);
+            text-transform: uppercase;
+        }
+
+        .canvas-card {
+            background-color: var(--bg-surface);
+            border: 1px solid var(--border);
+            border-radius: 12px;
+            padding: 0.75rem;
+        }
+
+        .evo-canvas {
+            width: 100%;
+            height: 460px;
+            display: block;
+            border-radius: 8px;
+            border: 1px solid var(--border);
+            background-color: var(--bg-primary);
+            cursor: crosshair;
+            touch-action: none;
+        }
+
+        .canvas-hint {
+            margin-top: 0.6rem;
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: space-between;
+            gap: 0.5rem;
+            font-family: 'JetBrains Mono', monospace;
+            font-size: 10px;
+            color: var(--text-muted);
+        }
+
+        .inline-slider {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.45rem;
+            font-family: 'JetBrains Mono', monospace;
+            font-size: 10px;
+            color: var(--text-secondary);
+        }
+
+        .inline-slider input {
+            width: 84px;
+            accent-color: #C45C3A;
+        }
+
+        @media (max-width: 700px) {
+            .evo-wrap {
+                padding: 0 1rem;
+            }
+
+            .stats-bar {
+                grid-template-columns: repeat(2, 1fr);
+            }
+
+            .evo-canvas {
+                height: 360px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+    <div class="playable-header">
+        <div class="container">
+            <a href="/" class="logo" style="text-decoration:none;">
+                <span class="prompt">&gt;_</span> kevin.tchinda
+            </a>
+            <a href="/" class="back-button">
+                <ion-icon name="arrow-back-outline" aria-hidden="true"></ion-icon>
+                Back
+            </a>
+        </div>
+    </div>
+
+    <main class="evo-wrap">
+        <div class="evo-top">
+            <span class="command-text">&gt;_ playables / evolution-dots</span>
+            <span class="playable-badge ml" style="margin:0;">ML</span>
+        </div>
+
+        <p class="evo-subtitle">
+            70 tiny dots try to reach the gold goal using random motion genomes. At first they smash straight into walls; every generation keeps the smartest survivors, mutates their paths, and slowly learns shortcuts. <strong>Drag on the canvas to drop a new wall right in front of them and watch them panic and re-evolve.</strong>
+        </p>
+
+        <div class="tech-note" aria-label="Tools powering this simulation">
+            <span>&gt;_ built with:</span>
+            <span class="tech-badge">Genetic Algorithm</span>
+            <span class="tech-badge">Elitism + Mutation</span>
+            <span class="tech-badge">HTML5 Canvas</span>
+            <span class="tech-badge">Zero Dependencies</span>
+        </div>
+
+        <div class="toolbar">
+            <div class="btn-group">
+                <button type="button" class="evo-btn" id="toggleRunBtn">
+                    <ion-icon name="pause-outline" aria-hidden="true"></ion-icon>
+                    <span>Pause</span>
+                </button>
+                <button type="button" class="evo-btn ghost" id="nextGenBtn">Skip gen</button>
+                <button type="button" class="evo-btn ghost" id="resetPopBtn">Reset dots</button>
+                <button type="button" class="evo-btn ghost" id="clearWallsBtn">Clear walls</button>
+            </div>
+            <div class="btn-group">
+                <button type="button" class="evo-btn ghost active" id="modeWallBtn" data-mode="wall">Draw wall</button>
+                <button type="button" class="evo-btn ghost" id="modeGoalBtn" data-mode="goal">Move goal</button>
+                <label class="inline-slider">
+                    <span>Speed</span>
+                    <input type="range" id="speedRange" min="1" max="5" step="1" value="2">
+                    <span id="speedVal">2x</span>
+                </label>
+                <label class="inline-slider">
+                    <span>Mutation</span>
+                    <input type="range" id="mutationRange" min="1" max="20" step="1" value="6">
+                    <span id="mutationVal">6%</span>
+                </label>
+            </div>
+        </div>
+
+        <div class="stats-bar">
+            <div class="stat-box">
+                <div class="stat-val" id="genVal">1</div>
+                <div class="stat-lbl">generation</div>
+            </div>
+            <div class="stat-box">
+                <div class="stat-val" id="reachedVal">0</div>
+                <div class="stat-lbl">reached goal</div>
+            </div>
+            <div class="stat-box">
+                <div class="stat-val" id="bestStepsVal">n/a</div>
+                <div class="stat-lbl">best steps</div>
+            </div>
+            <div class="stat-box">
+                <div class="stat-val" id="aliveVal">70</div>
+                <div class="stat-lbl">alive</div>
+            </div>
+        </div>
+
+        <div class="canvas-card">
+            <canvas id="evoCanvas" class="evo-canvas" aria-label="Evolution Dots genetic algorithm canvas"></canvas>
+            <div class="canvas-hint">
+                <span>Drag to draw blocking walls; switch to "Move goal" to relocate the gold target.</span>
+                <span>Gold trail = champion from previous generation</span>
+            </div>
+        </div>
+    </main>
+
+    <script src="sim.js"></script>
+</body>
+
+</html>

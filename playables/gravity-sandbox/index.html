@@ -1,0 +1,218 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+    <meta name="theme-color" content="#C45C3A">
+    <title>Gravity Slingshot | Kevin Tchinda</title>
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg">
+    <meta name="description" content="Interactive N-body gravity and orbit slingshot sandbox. Launch planets, stars, and black holes.">
+    <meta property="og:title" content="Gravity Slingshot | Kevin Tchinda">
+    <meta property="og:description" content="Interactive N-body gravity and orbit slingshot sandbox. Launch planets, stars, and black holes.">
+    <meta property="og:image" content="https://kevin-tchinda.github.io/assets/img/og-image.png">
+    <script data-goatcounter="https://kevin-tchinda.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,300;14..32,400;14..32,500;14..32,600;14..32,700&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <script type="module" src="https://unpkg.com/ionicons@7.1.0/dist/ionicons/ionicons.esm.js"></script>
+    <script nomodule src="https://unpkg.com/ionicons@7.1.0/dist/ionicons/ionicons.js"></script>
+    <link rel="stylesheet" href="../../css/styles.css">
+    <link rel="stylesheet" href="../common/playable-styles.css">
+    <style>
+        .grav-wrap {
+            max-width: 900px;
+            margin: 1.5rem auto 3rem;
+            padding: 0 1.5rem;
+        }
+
+        .grav-top {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            flex-wrap: wrap;
+            gap: 0.75rem;
+            margin-bottom: 1rem;
+            padding-bottom: 0.75rem;
+            border-bottom: 1px dashed var(--border);
+        }
+
+        .grav-subtitle {
+            color: var(--text-secondary);
+            font-size: 12px;
+            margin-bottom: 0.65rem;
+            line-height: 1.5;
+        }
+
+        .tech-note {
+            display: flex;
+            flex-wrap: wrap;
+            align-items: center;
+            gap: 0.35rem;
+            margin-bottom: 1rem;
+            font-family: 'JetBrains Mono', monospace;
+            font-size: 10px;
+            color: var(--text-muted);
+        }
+
+        .tech-note .tech-badge {
+            font-size: 10px;
+            padding: 0.15rem 0.5rem;
+        }
+
+        .toolbar {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            flex-wrap: wrap;
+            gap: 0.6rem;
+            background-color: var(--bg-surface);
+            border: 1px solid var(--border);
+            border-radius: 10px;
+            padding: 0.7rem 0.9rem;
+            margin-bottom: 1rem;
+        }
+
+        .btn-group {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 0.4rem;
+            align-items: center;
+        }
+
+        .grav-btn {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.3rem;
+            background: var(--bg-primary);
+            border: 1px solid var(--border);
+            border-radius: 8px;
+            padding: 0.38rem 0.7rem;
+            color: var(--text-secondary);
+            font-family: 'JetBrains Mono', monospace;
+            font-size: 10.5px;
+            cursor: pointer;
+            transition: all 0.15s ease;
+        }
+
+        .grav-btn:hover {
+            border-color: var(--accent-primary);
+            color: var(--text-primary);
+        }
+
+        .grav-btn.active {
+            border-color: var(--accent-secondary);
+            color: var(--accent-secondary);
+            background-color: var(--hover-bg);
+        }
+
+        .swatch {
+            width: 9px;
+            height: 9px;
+            border-radius: 50%;
+            display: inline-block;
+        }
+
+        .canvas-card {
+            background-color: var(--bg-surface);
+            border: 1px solid var(--border);
+            border-radius: 12px;
+            padding: 0.75rem;
+        }
+
+        .grav-canvas {
+            width: 100%;
+            height: 480px;
+            display: block;
+            border-radius: 8px;
+            border: 1px solid var(--border);
+            background-color: #141210;
+            cursor: crosshair;
+            touch-action: none;
+        }
+
+        .canvas-meta {
+            margin-top: 0.6rem;
+            display: flex;
+            flex-wrap: wrap;
+            align-items: center;
+            justify-content: space-between;
+            gap: 0.5rem;
+            font-family: 'JetBrains Mono', monospace;
+            font-size: 10px;
+            color: var(--text-muted);
+        }
+
+        @media (max-width: 700px) {
+            .grav-wrap {
+                padding: 0 1rem;
+            }
+
+            .grav-canvas {
+                height: 360px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+    <div class="playable-header">
+        <div class="container">
+            <a href="/" class="logo" style="text-decoration:none;">
+                <span class="prompt">&gt;_</span> kevin.tchinda
+            </a>
+            <a href="/" class="back-button">
+                <ion-icon name="arrow-back-outline" aria-hidden="true"></ion-icon>
+                Back
+            </a>
+        </div>
+    </div>
+
+    <main class="grav-wrap">
+        <div class="grav-top">
+            <span class="command-text">&gt;_ playables / gravity-sandbox</span>
+            <span class="playable-badge game" style="margin:0;">GAME</span>
+        </div>
+
+        <p class="grav-subtitle">
+            <strong>Click and drag</strong> anywhere to slingshot a planet, star, or black hole into orbit. Watch gravitational pulls curve trails into figure-eights; or drop a black hole right in the middle and watch everything spiral in.
+        </p>
+
+        <div class="tech-note" aria-label="Tools powering this simulation">
+            <span>&gt;_ built with:</span>
+            <span class="tech-badge">N-Body Physics</span>
+            <span class="tech-badge">Newtonian Gravity</span>
+            <span class="tech-badge">Inelastic Merging</span>
+            <span class="tech-badge">HTML5 Canvas</span>
+            <span class="tech-badge">Zero Dependencies</span>
+        </div>
+
+        <div class="toolbar">
+            <div class="btn-group" id="bodyTypeButtons">
+                <button type="button" class="grav-btn active" data-type="planet"><span class="swatch" style="background:#C45C3A;"></span>Planet</button>
+                <button type="button" class="grav-btn" data-type="moon"><span class="swatch" style="background:#6BA5CB;"></span>Moon</button>
+                <button type="button" class="grav-btn" data-type="star"><span class="swatch" style="background:#E6B85C;"></span>Star</button>
+                <button type="button" class="grav-btn" data-type="blackhole"><span class="swatch" style="background:#0B0A09;border:1px solid #F5F0E8;"></span>Black hole</button>
+            </div>
+            <div class="btn-group">
+                <button type="button" class="grav-btn" data-preset="solar">Solar</button>
+                <button type="button" class="grav-btn" data-preset="binary">Binary</button>
+                <button type="button" class="grav-btn" data-preset="chaos">Chaos</button>
+                <button type="button" class="grav-btn" id="pauseBtn">Pause</button>
+                <button type="button" class="grav-btn" id="trailsBtn">Trails: on</button>
+                <button type="button" class="grav-btn" id="clearBtn">Clear</button>
+            </div>
+        </div>
+
+        <div class="canvas-card">
+            <canvas id="gravCanvas" class="grav-canvas" aria-label="N-body gravity slingshot sandbox canvas"></canvas>
+            <div class="canvas-meta">
+                <span>Drag backward to fling forward; collisions merge and conserve momentum.</span>
+                <span id="bodyCount">0 bodies</span>
+            </div>
+        </div>
+    </main>
+
+    <script src="gravity.js"></script>
+</body>
+
+</html>

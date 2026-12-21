@@ -1,0 +1,449 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+    <meta name="theme-color" content="#C45C3A">
+    <title>Neural Net Playground | Kevin Tchinda</title>
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg">
+    <meta name="description" content="Interactive browser-based neural network decision-boundary sandbox with live backpropagation and loss curve.">
+    <meta property="og:title" content="Neural Net Playground | Kevin Tchinda">
+    <meta property="og:description" content="Interactive browser-based neural network decision-boundary sandbox with live backpropagation and loss curve.">
+    <meta property="og:image" content="https://kevin-tchinda.github.io/assets/img/og-image.png">
+    <script data-goatcounter="https://kevin-tchinda.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,300;14..32,400;14..32,500;14..32,600;14..32,700&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <script type="module" src="https://unpkg.com/ionicons@7.1.0/dist/ionicons/ionicons.esm.js"></script>
+    <script nomodule src="https://unpkg.com/ionicons@7.1.0/dist/ionicons/ionicons.js"></script>
+    <link rel="stylesheet" href="../../css/styles.css">
+    <link rel="stylesheet" href="../common/playable-styles.css">
+    <style>
+        .nn-wrap {
+            max-width: 900px;
+            margin: 1.5rem auto 3rem;
+            padding: 0 1.5rem;
+        }
+
+        .nn-top {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            flex-wrap: wrap;
+            gap: 0.75rem;
+            margin-bottom: 1rem;
+            padding-bottom: 0.75rem;
+            border-bottom: 1px dashed var(--border);
+        }
+
+        .nn-subtitle {
+            color: var(--text-secondary);
+            font-size: 12px;
+            margin-bottom: 0.65rem;
+            line-height: 1.5;
+        }
+
+        .nn-tech-note {
+            display: flex;
+            flex-wrap: wrap;
+            align-items: center;
+            gap: 0.35rem;
+            margin-bottom: 1rem;
+            font-family: 'JetBrains Mono', monospace;
+            font-size: 10px;
+            color: var(--text-muted);
+        }
+
+        .nn-tech-note .tech-badge {
+            font-size: 10px;
+            padding: 0.15rem 0.5rem;
+        }
+
+        .nn-toolbar {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            flex-wrap: wrap;
+            gap: 0.65rem;
+            background-color: var(--bg-surface);
+            border: 1px solid var(--border);
+            border-radius: 10px;
+            padding: 0.7rem 0.9rem;
+            margin-bottom: 1rem;
+        }
+
+        .toolbar-group {
+            display: flex;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 0.45rem;
+        }
+
+        .nn-btn {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.35rem;
+            background-color: var(--accent-primary);
+            color: var(--bg-primary);
+            border: none;
+            border-radius: 8px;
+            padding: 0.42rem 0.85rem;
+            font-family: 'JetBrains Mono', monospace;
+            font-size: 11px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: background-color 0.2s ease;
+        }
+
+        .nn-btn:hover {
+            background-color: #A54A2C;
+        }
+
+        .nn-btn.ghost {
+            background: transparent;
+            border: 1px solid var(--border);
+            color: var(--text-secondary);
+            font-weight: 500;
+        }
+
+        .nn-btn.ghost:hover {
+            border-color: var(--accent-primary);
+            color: var(--accent-primary);
+            background: transparent;
+        }
+
+        .nn-btn.active-preset {
+            border-color: var(--accent-secondary);
+            color: var(--accent-secondary);
+            background-color: var(--bg-primary);
+        }
+
+        .nn-grid {
+            display: grid;
+            grid-template-columns: 1fr 290px;
+            gap: 1rem;
+        }
+
+        .canvas-card {
+            background-color: var(--bg-surface);
+            border: 1px solid var(--border);
+            border-radius: 12px;
+            padding: 0.85rem;
+            display: flex;
+            flex-direction: column;
+            gap: 0.65rem;
+        }
+
+        .nn-canvas {
+            width: 100%;
+            aspect-ratio: 1 / 1;
+            max-height: 460px;
+            display: block;
+            border-radius: 8px;
+            border: 1px solid var(--border);
+            background-color: var(--bg-primary);
+            cursor: crosshair;
+        }
+
+        .brush-bar {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            flex-wrap: wrap;
+            gap: 0.5rem;
+            font-family: 'JetBrains Mono', monospace;
+            font-size: 10px;
+            color: var(--text-muted);
+        }
+
+        .brush-btn {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.3rem;
+            background: var(--bg-primary);
+            border: 1px solid var(--border);
+            border-radius: 999px;
+            padding: 0.25rem 0.65rem;
+            color: var(--text-secondary);
+            font-family: 'JetBrains Mono', monospace;
+            font-size: 10px;
+            cursor: pointer;
+        }
+
+        .brush-btn.active {
+            border-color: var(--accent-secondary);
+            color: var(--text-primary);
+        }
+
+        .brush-dot {
+            width: 8px;
+            height: 8px;
+            border-radius: 50%;
+            display: inline-block;
+        }
+
+        .side-stack {
+            display: flex;
+            flex-direction: column;
+            gap: 1rem;
+        }
+
+        .panel-card {
+            background-color: var(--bg-surface);
+            border: 1px solid var(--border);
+            border-radius: 12px;
+            padding: 1rem;
+        }
+
+        .panel-heading {
+            font-family: 'JetBrains Mono', monospace;
+            font-size: 11px;
+            color: var(--accent-secondary);
+            margin-bottom: 0.65rem;
+        }
+
+        .stats-row {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 0.45rem;
+            margin-bottom: 0.75rem;
+        }
+
+        .stat-box {
+            background-color: var(--bg-primary);
+            border: 1px solid var(--border);
+            border-radius: 8px;
+            padding: 0.45rem 0.35rem;
+            text-align: center;
+        }
+
+        .stat-val {
+            font-family: 'JetBrains Mono', monospace;
+            font-size: 13px;
+            font-weight: 700;
+            color: var(--text-primary);
+        }
+
+        .stat-lbl {
+            font-family: 'JetBrains Mono', monospace;
+            font-size: 9px;
+            color: var(--text-muted);
+            text-transform: uppercase;
+        }
+
+        .loss-canvas {
+            width: 100%;
+            height: 92px;
+            display: block;
+            background-color: var(--bg-primary);
+            border: 1px solid var(--border);
+            border-radius: 8px;
+        }
+
+        .control-row {
+            display: flex;
+            flex-direction: column;
+            gap: 0.25rem;
+            margin-bottom: 0.7rem;
+        }
+
+        .control-row:last-child {
+            margin-bottom: 0;
+        }
+
+        .control-label {
+            display: flex;
+            justify-content: space-between;
+            font-family: 'JetBrains Mono', monospace;
+            font-size: 10px;
+            color: var(--text-secondary);
+        }
+
+        .control-val {
+            color: var(--accent-secondary);
+        }
+
+        input[type="range"] {
+            width: 100%;
+            accent-color: #C45C3A;
+            cursor: pointer;
+        }
+
+        .nn-select {
+            width: 100%;
+            background-color: var(--bg-primary);
+            border: 1px solid var(--border);
+            border-radius: 6px;
+            color: var(--text-primary);
+            padding: 0.38rem 0.55rem;
+            font-family: 'JetBrains Mono', monospace;
+            font-size: 10.5px;
+        }
+
+        .nn-select:focus {
+            outline: none;
+            border-color: var(--accent-primary);
+        }
+
+        .tip-text {
+            font-size: 10px;
+            color: var(--text-muted);
+            line-height: 1.45;
+            margin-top: 0.65rem;
+        }
+
+        @media (max-width: 820px) {
+            .nn-wrap {
+                padding: 0 1rem;
+            }
+
+            .nn-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+
+<body>
+    <div class="playable-header">
+        <div class="container">
+            <a href="/" class="logo" style="text-decoration:none;">
+                <span class="prompt">&gt;_</span> kevin.tchinda
+            </a>
+            <a href="/" class="back-button">
+                <ion-icon name="arrow-back-outline" aria-hidden="true"></ion-icon>
+                Back
+            </a>
+        </div>
+    </div>
+
+    <main class="nn-wrap">
+        <div class="nn-top">
+            <span class="command-text">&gt;_ playables / neural-playground</span>
+            <span class="playable-badge ml" style="margin:0;">ML</span>
+        </div>
+
+        <p class="nn-subtitle">
+            Drop points on the canvas or pick a dataset, then watch a small neural network learn the decision boundary live. Try shrinking the neurons on <strong>Spiral</strong> to see underfitting; or crank them up to watch the boundary twist around every point.
+        </p>
+
+        <div class="nn-tech-note" aria-label="Tools powering this visualization">
+            <span>&gt;_ built with:</span>
+            <span class="tech-badge">Pure JS MLP</span>
+            <span class="tech-badge">Backpropagation</span>
+            <span class="tech-badge">Binary Cross-Entropy</span>
+            <span class="tech-badge">HTML5 Canvas</span>
+            <span class="tech-badge">Zero Dependencies</span>
+        </div>
+
+        <div class="nn-toolbar">
+            <div class="toolbar-group">
+                <button type="button" class="nn-btn" id="playPauseBtn">
+                    <ion-icon name="pause-outline" aria-hidden="true"></ion-icon>
+                    <span>Pause</span>
+                </button>
+                <button type="button" class="nn-btn ghost" id="stepBtn">Step</button>
+                <button type="button" class="nn-btn ghost" id="resetWeightsBtn">Reset weights</button>
+                <button type="button" class="nn-btn ghost" id="clearPointsBtn">Clear</button>
+            </div>
+            <div class="toolbar-group" id="presetButtons">
+                <button type="button" class="nn-btn ghost active-preset" data-preset="xor">XOR</button>
+                <button type="button" class="nn-btn ghost" data-preset="circles">Circles</button>
+                <button type="button" class="nn-btn ghost" data-preset="spiral">Spiral</button>
+                <button type="button" class="nn-btn ghost" data-preset="moons">Moons</button>
+                <button type="button" class="nn-btn ghost" data-preset="clusters">Clusters</button>
+            </div>
+        </div>
+
+        <div class="nn-grid">
+            <div class="canvas-card">
+                <canvas id="nnCanvas" class="nn-canvas" aria-label="Interactive neural network decision boundary canvas"></canvas>
+                <div class="brush-bar">
+                    <div class="toolbar-group">
+                        <button type="button" class="brush-btn active" id="brushA" data-label="0">
+                            <span class="brush-dot" style="background:#C45C3A;"></span>Class A
+                        </button>
+                        <button type="button" class="brush-btn" id="brushB" data-label="1">
+                            <span class="brush-dot" style="background:#E6B85C;"></span>Class B
+                        </button>
+                    </div>
+                    <span>Click canvas to add points; right-click for opposite class</span>
+                </div>
+            </div>
+
+            <div class="side-stack">
+                <div class="panel-card">
+                    <div class="panel-heading">&gt;_ training metrics</div>
+                    <div class="stats-row">
+                        <div class="stat-box">
+                            <div class="stat-val" id="epochVal">0</div>
+                            <div class="stat-lbl">epoch</div>
+                        </div>
+                        <div class="stat-box">
+                            <div class="stat-val" id="lossVal">0.000</div>
+                            <div class="stat-lbl">loss</div>
+                        </div>
+                        <div class="stat-box">
+                            <div class="stat-val" id="accVal">0%</div>
+                            <div class="stat-lbl">acc</div>
+                        </div>
+                    </div>
+                    <canvas id="lossCanvas" class="loss-canvas" aria-label="Training loss curve"></canvas>
+                </div>
+
+                <div class="panel-card">
+                    <div class="panel-heading">&gt;_ architecture</div>
+
+                    <div class="control-row">
+                        <label class="control-label" for="layersInput">
+                            <span>Hidden layers</span>
+                            <span class="control-val" id="layersVal">2</span>
+                        </label>
+                        <input type="range" id="layersInput" min="1" max="2" step="1" value="2">
+                    </div>
+
+                    <div class="control-row">
+                        <label class="control-label" for="neuronsInput">
+                            <span>Neurons / layer</span>
+                            <span class="control-val" id="neuronsVal">6</span>
+                        </label>
+                        <input type="range" id="neuronsInput" min="2" max="10" step="1" value="6">
+                    </div>
+
+                    <div class="control-row">
+                        <label class="control-label" for="activationSelect">
+                            <span>Activation</span>
+                        </label>
+                        <select id="activationSelect" class="nn-select">
+                            <option value="tanh" selected>tanh</option>
+                            <option value="relu">Leaky ReLU</option>
+                            <option value="sigmoid">sigmoid</option>
+                        </select>
+                    </div>
+
+                    <div class="control-row">
+                        <label class="control-label" for="lrInput">
+                            <span>Learning rate</span>
+                            <span class="control-val" id="lrVal">0.060</span>
+                        </label>
+                        <input type="range" id="lrInput" min="0.01" max="0.20" step="0.005" value="0.06">
+                    </div>
+
+                    <div class="control-row">
+                        <label class="control-label" for="regInput">
+                            <span>L2 regularization</span>
+                            <span class="control-val" id="regVal">0.000</span>
+                        </label>
+                        <input type="range" id="regInput" min="0" max="0.02" step="0.001" value="0">
+                    </div>
+
+                    <p class="tip-text">Network updates live on every frame using full-batch gradient descent with binary cross-entropy loss.</p>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <script src="playground.js"></script>
+</body>
+
+</html>
