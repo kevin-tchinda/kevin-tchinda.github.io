@@ -7,9 +7,9 @@
     <meta name="theme-color" content="#C45C3A">
     <title>Beat Sequencer | Kevin Tchinda</title>
     <link rel="icon" type="image/svg+xml" href="/favicon.svg">
-    <meta name="description" content="Zero-dependency Web Audio 16-step beat sequencer with tap tempo, swing, and groove presets.">
+    <meta name="description" content="Zero-dependency Web Audio 16-step beat and synth sequencer with 10 voices, loop-cycle auto-muting, scales, tap tempo, and swing.">
     <meta property="og:title" content="Beat Sequencer | Kevin Tchinda">
-    <meta property="og:description" content="Zero-dependency Web Audio 16-step beat sequencer with tap tempo, swing, and groove presets.">
+    <meta property="og:description" content="Zero-dependency Web Audio 16-step beat and synth sequencer with 10 voices, loop-cycle auto-muting, scales, tap tempo, and swing.">
     <meta property="og:image" content="https://kevin-tchinda.github.io/assets/img/og-image.png">
     <script data-goatcounter="https://kevin-tchinda.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
     <link href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,300;14..32,400;14..32,500;14..32,600;14..32,700&display=swap" rel="stylesheet">
@@ -19,34 +19,54 @@
     <link rel="stylesheet" href="../../css/styles.css">
     <link rel="stylesheet" href="../common/playable-styles.css">
     <style>
-        .tool-wrap { max-width: 900px; margin: 1.5rem auto 3rem; padding: 0 1.5rem; }
+        .tool-wrap { max-width: 1080px; margin: 1.5rem auto 3rem; padding: 0 1.5rem; }
         .tool-top { display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 0.75rem; margin-bottom: 1rem; padding-bottom: 0.75rem; border-bottom: 1px dashed var(--border); }
         .tool-subtitle { color: var(--text-secondary); font-size: 12px; margin-bottom: 0.65rem; line-height: 1.5; }
         .tech-note { display: flex; flex-wrap: wrap; align-items: center; gap: 0.35rem; margin-bottom: 1rem; font-family: 'JetBrains Mono', monospace; font-size: 10px; color: var(--text-muted); }
         .tech-note .tech-badge { font-size: 10px; padding: 0.15rem 0.5rem; }
-        .toolbar { display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 0.6rem; background: var(--bg-surface); border: 1px solid var(--border); border-radius: 10px; padding: 0.7rem 0.9rem; margin-bottom: 1rem; }
-        .btn-group { display: flex; flex-wrap: wrap; align-items: center; gap: 0.45rem; }
+        .toolbar { display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 0.6rem; background: var(--bg-surface); border: 1px solid var(--border); border-radius: 10px; padding: 0.7rem 0.9rem; margin-bottom: 0.85rem; }
+        .btn-group { display: flex; flex-wrap: wrap; align-items: center; gap: 0.4rem; }
         .seq-btn { display: inline-flex; align-items: center; gap: 0.3rem; background: var(--accent-primary); color: var(--bg-primary); border: none; border-radius: 8px; padding: 0.42rem 0.85rem; font-family: 'JetBrains Mono', monospace; font-size: 11px; font-weight: 600; cursor: pointer; }
         .seq-btn:hover { background: #A54A2C; }
-        .seq-btn.ghost { background: var(--bg-primary); border: 1px solid var(--border); color: var(--text-secondary); font-weight: 500; }
+        .seq-btn.ghost { background: var(--bg-primary); border: 1px solid var(--border); color: var(--text-secondary); font-weight: 500; padding: 0.38rem 0.68rem; }
         .seq-btn.ghost:hover { border-color: var(--accent-primary); color: var(--text-primary); }
         .seq-btn.active { border-color: var(--accent-secondary); color: var(--accent-secondary); background: var(--hover-bg); }
+        .ctrl-select { background: var(--bg-primary); border: 1px solid var(--border); border-radius: 6px; color: var(--text-primary); padding: 0.32rem 0.5rem; font-family: 'JetBrains Mono', monospace; font-size: 10.5px; }
+        .ctrl-select:focus { outline: none; border-color: var(--accent-primary); }
         .inline-slider { display: inline-flex; align-items: center; gap: 0.4rem; font-family: 'JetBrains Mono', monospace; font-size: 10px; color: var(--text-secondary); }
-        .inline-slider input { width: 82px; accent-color: #C45C3A; }
+        .inline-slider input { width: 78px; accent-color: #C45C3A; }
+        .cycle-bar-wrap { display: flex; align-items: center; gap: 0.5rem; flex-wrap: wrap; font-family: 'JetBrains Mono', monospace; font-size: 10px; color: var(--text-secondary); }
+        .bar-pills { display: inline-flex; gap: 0.3rem; align-items: center; }
+        .bar-pill { min-width: 24px; height: 22px; padding: 0 0.4rem; border-radius: 5px; border: 1px solid var(--border); background: var(--bg-primary); color: var(--text-muted); font-family: 'JetBrains Mono', monospace; font-size: 10px; display: inline-flex; align-items: center; justify-content: center; transition: all 0.12s ease; }
+        .bar-pill.current { border-color: var(--accent-secondary); color: var(--bg-primary); background: var(--accent-secondary); font-weight: 700; }
         .grid-card { background: var(--bg-surface); border: 1px solid var(--border); border-radius: 12px; padding: 1rem; overflow-x: auto; }
-        .seq-grid { display: flex; flex-direction: column; gap: 0.45rem; min-width: 620px; }
-        .seq-row { display: grid; grid-template-columns: 78px repeat(16, 1fr); gap: 0.3rem; align-items: center; }
-        .track-label { font-family: 'JetBrains Mono', monospace; font-size: 10.5px; color: var(--text-secondary); display: flex; align-items: center; gap: 0.35rem; }
+        .seq-grid { display: flex; flex-direction: column; gap: 0.38rem; min-width: 820px; }
+        .seq-header-row { display: grid; grid-template-columns: 162px var(--bars-col-w, 86px) repeat(16, 1fr); gap: 0.28rem; font-family: 'JetBrains Mono', monospace; font-size: 9px; color: var(--text-muted); align-items: center; margin-bottom: 0.2rem; }
+        .seq-header-label { font-size: 9px; letter-spacing: 0.04em; text-transform: uppercase; color: var(--text-muted); }
+        .seq-header-bars { display: flex; gap: 0.2rem; justify-content: center; font-size: 9px; color: var(--text-muted); }
+        .seq-header-step { text-align: center; }
+        .seq-group-divider { font-family: 'JetBrains Mono', monospace; font-size: 9px; text-transform: uppercase; letter-spacing: 0.06em; color: var(--text-muted); padding: 0.35rem 0 0.1rem; border-top: 1px dashed var(--border); margin-top: 0.25rem; }
+        .seq-group-divider:first-of-type { border-top: none; margin-top: 0; padding-top: 0.1rem; }
+        .seq-row { display: grid; grid-template-columns: 162px var(--bars-col-w, 86px) repeat(16, 1fr); gap: 0.28rem; align-items: center; transition: opacity 0.15s ease; }
+        .seq-row.auto-muted { opacity: 0.42; }
+        .seq-row.manual-muted { opacity: 0.3; }
+        .track-controls { display: flex; align-items: center; gap: 0.32rem; padding-right: 0.25rem; }
+        .track-label { display: inline-flex; align-items: center; gap: 0.32rem; font-family: 'JetBrains Mono', monospace; font-size: 10px; color: var(--text-secondary); min-width: 72px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; cursor: pointer; }
         .track-dot { width: 7px; height: 7px; border-radius: 50%; flex-shrink: 0; }
-        .step-cell { height: 34px; border-radius: 6px; border: 1px solid var(--border); background: var(--bg-primary); cursor: pointer; transition: transform 0.08s ease, background-color 0.12s ease, border-color 0.12s ease; }
+        .ms-btn { width: 20px; height: 20px; border-radius: 4px; border: 1px solid var(--border); background: var(--bg-primary); color: var(--text-muted); font-family: 'JetBrains Mono', monospace; font-size: 9px; font-weight: 700; cursor: pointer; flex-shrink: 0; padding: 0; }
+        .ms-btn:hover { border-color: var(--accent-primary); color: var(--text-primary); }
+        .ms-btn.muted { background: #4A1E1E; border-color: var(--accent-danger); color: #F68B8B; }
+        .ms-btn.solo { background: #4A3A1E; border-color: var(--accent-secondary); color: var(--accent-secondary); }
+        .vol-slider { width: 38px; accent-color: #C45C3A; cursor: pointer; flex-shrink: 0; }
+        .bar-gates { display: flex; align-items: center; justify-content: center; gap: 0.2rem; }
+        .bar-gate { width: 18px; height: 22px; border-radius: 4px; border: 1px solid var(--border); background: var(--bg-primary); color: var(--text-muted); font-family: 'JetBrains Mono', monospace; font-size: 9px; font-weight: 600; cursor: pointer; padding: 0; transition: all 0.12s ease; }
+        .bar-gate.active { color: #1C1A17; border-color: transparent; background: var(--gate-color, #C45C3A); }
+        .bar-gate.is-current-bar { box-shadow: 0 0 0 1.5px #F5F0E8; }
+        .step-cell { height: 28px; border-radius: 5px; border: 1px solid var(--border); background: var(--bg-primary); cursor: pointer; transition: transform 0.08s ease, background-color 0.12s ease, border-color 0.12s ease; padding: 0; }
         .step-cell.beat-group { border-color: #5C524A; }
-        .step-cell.on { background: var(--accent-primary); border-color: var(--accent-primary); }
-        .step-cell.on.row-hat { background: var(--accent-secondary); border-color: var(--accent-secondary); }
-        .step-cell.on.row-snare { background: #6BA5CB; border-color: #6BA5CB; }
-        .step-cell.on.row-rim { background: #6BCB8A; border-color: #6BCB8A; }
-        .step-cell.on.row-bass { background: #D88D68; border-color: #D88D68; }
+        .step-cell.on { background: var(--track-color, #C45C3A); border-color: var(--track-color, #C45C3A); }
         .step-cell.playing { box-shadow: 0 0 0 2px #F5F0E8 inset; transform: scale(1.05); }
-        .step-nums { display: grid; grid-template-columns: 78px repeat(16, 1fr); gap: 0.3rem; font-family: 'JetBrains Mono', monospace; font-size: 9px; color: var(--text-muted); text-align: center; margin-bottom: 0.15rem; }
+        .tip-row { margin-top: 0.7rem; display: flex; flex-wrap: wrap; justify-content: space-between; gap: 0.5rem; font-family: 'JetBrains Mono', monospace; font-size: 10px; color: var(--text-muted); }
         @media (max-width: 700px) { .tool-wrap { padding: 0 1rem; } }
     </style>
 </head>
@@ -66,14 +86,16 @@
         </div>
 
         <p class="tool-subtitle">
-            Click squares to build grooves; every kick, snare, hat, rimshot, and bass note is synthesized live in your browser with the <strong>Web Audio API</strong> (zero sample files). Tap tempo or switch presets mid-loop.
+            10 synthesized percussion &amp; synth voices powered purely by the <strong>Web Audio API</strong> (zero sample files). Toggle the <strong>Bar Cycle</strong> dots per track to automatically mute or bring voices back in every 1, 2, 4, or 8 loops; click any track name to audition its sound.
         </p>
 
         <div class="tech-note" aria-label="Tools powering this sequencer">
             <span>&gt;_ built with:</span>
             <span class="tech-badge">Web Audio API</span>
-            <span class="tech-badge">Oscillator &amp; Noise Synth</span>
-            <span class="tech-badge">16-Step Swing Engine</span>
+            <span class="tech-badge">10 Synth &amp; Drum Voices</span>
+            <span class="tech-badge">Loop-Cycle Auto-Mute</span>
+            <span class="tech-badge">Scale-Locked Synths</span>
+            <span class="tech-badge">Offline WAV Export</span>
             <span class="tech-badge">Zero Audio Files</span>
         </div>
 
@@ -81,25 +103,53 @@
             <div class="btn-group">
                 <button type="button" class="seq-btn" id="playBtn"><ion-icon name="play-outline" aria-hidden="true"></ion-icon><span>Play</span></button>
                 <button type="button" class="seq-btn ghost" id="tapBtn">Tap tempo</button>
+                <button type="button" class="seq-btn ghost" id="randBtn">Randomize</button>
+                <button type="button" class="seq-btn ghost" id="exportWavBtn"><ion-icon name="download-outline" aria-hidden="true"></ion-icon><span>Export WAV</span></button>
                 <button type="button" class="seq-btn ghost" id="clearBtn">Clear</button>
             </div>
-            <div class="btn-group">
+            <div class="btn-group" id="presetButtons">
                 <button type="button" class="seq-btn ghost active" data-preset="lofi">Lo-Fi</button>
                 <button type="button" class="seq-btn ghost" data-preset="afro">Afrobeat</button>
+                <button type="button" class="seq-btn ghost" data-preset="synth">Synthwave</button>
+                <button type="button" class="seq-btn ghost" data-preset="trap">Trap</button>
                 <button type="button" class="seq-btn ghost" data-preset="minimal">Minimal</button>
+                <button type="button" class="seq-btn ghost" data-preset="rush">Rush</button>
             </div>
         </div>
 
         <div class="toolbar">
             <div class="btn-group">
-                <label class="inline-slider"><span>BPM</span><input type="range" id="bpmRange" min="65" max="165" step="1" value="92"><span id="bpmVal">92</span></label>
-                <label class="inline-slider"><span>Swing</span><input type="range" id="swingRange" min="0" max="45" step="1" value="18"><span id="swingVal">18%</span></label>
+                <label class="inline-slider"><span>BPM</span><input type="range" id="bpmRange" min="65" max="200" step="1" value="88"><span id="bpmVal">88</span></label>
+                <label class="inline-slider"><span>Swing</span><input type="range" id="swingRange" min="0" max="45" step="1" value="22"><span id="swingVal">22%</span></label>
+                <label class="inline-slider">
+                    <span>Scale</span>
+                    <select id="scaleSelect" class="ctrl-select" aria-label="Musical scale">
+                        <option value="a_minor">A minor</option>
+                        <option value="c_minor">C minor</option>
+                        <option value="f_sharp_minor">F# minor</option>
+                        <option value="d_dorian">D dorian</option>
+                    </select>
+                </label>
             </div>
-            <span style="font-family:'JetBrains Mono',monospace;font-size:10px;color:var(--text-muted);">Space to play/pause</span>
+            <div class="cycle-bar-wrap">
+                <span>Cycle:</span>
+                <select id="cycleLenSelect" class="ctrl-select" aria-label="Loop cycle length">
+                    <option value="1">1 bar</option>
+                    <option value="2">2 bars</option>
+                    <option value="4" selected>4 bars</option>
+                    <option value="8">8 bars</option>
+                </select>
+                <div class="bar-pills" id="barPills" aria-live="polite"></div>
+            </div>
         </div>
 
         <div class="grid-card">
             <div class="seq-grid" id="seqGrid"></div>
+        </div>
+
+        <div class="tip-row">
+            <span><strong>M</strong> = manual mute; <strong>S</strong> = solo; numbered bar buttons = auto-play/mute each loop</span>
+            <span>Space to play/pause</span>
         </div>
     </main>
 
