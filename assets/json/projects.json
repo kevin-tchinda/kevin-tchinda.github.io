@@ -79,6 +79,33 @@
     ]
   },
   {
+    "id": 10,
+    "name": "Man May Cry",
+    "description": "Fixed-camera 3D boss-rush game built in Godot 4.7; fight through six themed demon rooms to reach Peace.",
+    "description_fr": "Jeu boss-rush 3D à caméra fixe créé avec Godot 4.7; affrontez six boss thématiques pour atteindre la Paix.",
+    "note": "Desktop recommended (keyboard + mouse). Controls: WASD/Arrows move; Mouse aim; Left-Click light shot; Right-Click heavy shot; Space dodge; R restart room.",
+    "note_fr": "Ordinateur recommandé (clavier + souris). Contrôles : WASD/Flèches déplacer; Souris viser; Clic gauche tir léger; Clic droit tir lourd; Espace esquiver; R recommencer.",
+    "github": "https://github.com/kevin-tchinda/man-may-cry",
+    "demo": "/projects/man-may-cry/",
+    "status": "live",
+    "render_wakeup": false,
+    "tech": ["Godot 4.7", "GDScript", "WebAssembly", "3D"],
+    "pipeline_label": "Game loop & build",
+    "pipeline": ["Story Intro", "6 Boss Rooms", "Awareness Orb", "Save Progress", "Peace Ending", "WASM Web Build"],
+    "details": [
+      "Built in Godot 4.7 (GDScript) with a custom retro title screen, Start/Continue persistence (user://save.cfg), and a 4-beat animated story intro.",
+      "Designed six distinct boss encounters (Greed, Pride, Anger, Delusion, Suspicion, Karma), each with themed room props, lighting, and lunge/ranged attack patterns.",
+      "Added Awareness orb progression: defeating a boss grants +0.25x permanent damage and +1 HP, leading into a 4-beat animated Peace ending.",
+      "Exported single-threaded to WebAssembly (index.wasm + index.pck) with offline PWA manifest support for direct playback on GitHub Pages."
+    ],
+    "details_fr": [
+      "Développé sous Godot 4.7 (GDScript) avec écran-titre rétro, sauvegarde Start/Continue (user://save.cfg) et intro animée en 4 scènes.",
+      "Conception de six boss distincts (Greed, Pride, Anger, Delusion, Suspicion, Karma) avec décors, éclairages et attaques propres à chaque salle.",
+      "Système d'orbes Awareness : chaque boss vaincu confère +0.25x de dégâts permanents et +1 PV jusqu'à la fin animée Peace.",
+      "Export WebAssembly mono-thread (index.wasm + index.pck) avec manifeste PWA pour exécution directe sur GitHub Pages."
+    ]
+  },
+  {
     "id": 9,
     "name": "Hotel RAG Assistant",
     "description": "Local privacy-first RAG assistant and QLoRA style fine-tuning comparison built for Hôtel de la Promenade employees in Ottawa.",
