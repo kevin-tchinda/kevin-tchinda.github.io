@@ -466,7 +466,7 @@ function renderCurrentView() {
         const quickEmail = t?.whoami?.quick_email || 'Copy email';
         container.innerHTML = `
             ${renderCommandHeaderHtml(t?.whoami?.command || 'whoami')}
-            <div class="whoami-name">${escapeHtml(t?.whoami?.name || 'Kevin Tchinda')}</div>
+            <h1 class="whoami-name">${escapeHtml(t?.whoami?.name || 'Kevin Tchinda')}</h1>
             <div class="whoami-title">${escapeHtml(t?.whoami?.title || 'AI Engineer')}</div>
             <div class="whoami-tagline">&gt;_ ${escapeHtml(t?.whoami?.tagline || 'Fine-tuning LLMs and building ML-driven solutions; plus the software and pipelines to test and ship them.')}</div>
             <div class="whoami-meta-row">
@@ -917,10 +917,10 @@ function renderPlayables() {
                     <div class="playable-title">${escapeHtml(title)}</div>
                     <div class="playable-description">${escapeHtml(description)}</div>
                     <div class="playable-badge ${escapeHtml(playable.type)}">${escapeHtml(playable.type.toUpperCase())}</div>
-                    <button type="button" class="play-button" data-playable="${escapeHtml(playable.id)}">
+                    <a href="${escapeHtml(playable.path)}" class="play-button" data-playable="${escapeHtml(playable.id)}">
                         <ion-icon name="play-outline" aria-hidden="true"></ion-icon>
                         ${escapeHtml(playLabel)}
-                    </button>
+                    </a>
                 </div>
             `;
         }).join('');
@@ -963,8 +963,6 @@ function renderPlayables() {
     grid.querySelectorAll('.play-button').forEach(btn => {
         btn.addEventListener('click', (e) => {
             e.stopPropagation();
-            const playableId = parseInt(btn.dataset.playable, 10);
-            openPlayable(playableId);
         });
     });
 }
